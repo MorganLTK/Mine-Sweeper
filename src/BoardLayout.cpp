@@ -5,30 +5,32 @@
 Rectangle BoardLayout::board() {
     float width = BoardModel::BOARD_WIDTH * CellSize;
 	float height = BoardModel::BOARD_HEIGHT * CellSize; 
-    return { Left, Top, width, CellSize };
+    return { Left, Top, width, height };
 }
 
-Rectangle BoardLayout::cellRect(int index) {
-    // Assert that the index is valid:
-    assert(index >= 0 && index < BoardModel::BOARD_WIDTH * BoardModel::BOARD_HEIGHT);
+Rectangle BoardLayout::cellRect(int row, int column) {
+    // Assert that the point is within the board:
+    assert(row >= 0 && row < BoardModel::BOARD_WIDTH);
+    assert(column >= 0 && column < BoardModel::BOARD_HEIGHT);
 
-    float x = Left + (index * CellSize);
+   
 
-    return { x, Top, CellSize, CellSize };
+    float x = Left + (row * CellSize);
+    float y = Top + (column * CellSize);
+
+    return { x, y, CellSize, CellSize };
+
 }
 
-std::optional<int> BoardLayout::cellAt(Vector2 point) {
+std::optional<Vector2> BoardLayout::cellAt(Vector2 point) {
 
     if (!CheckCollisionPointRec(point, board())) {
         return std::nullopt;
     }
 
-    // calculate which cell the point is inside
-    for (int i = 0; i < BoardModel::BOARD_WIDTH * BoardModel::BOARD_HEIGHT; i++) {
+    int column = (point.x - Left) / CellSize;
+    int row = (point.y - Top) / CellSize;
 
-        if (CheckCollisionPointRec(point, cellRect(i))) {
-            return i;
-        }
-    }
-    return std::nullopt;
+    Vector2 pos = { column, row };
+    return pos;
 }

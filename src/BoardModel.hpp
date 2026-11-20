@@ -12,6 +12,7 @@ class BoardModel {
 public:
 	static constexpr int BOARD_WIDTH = 8;
 	static constexpr int BOARD_HEIGHT = 8;
+	static constexpr int BOARD_SIZE = BOARD_WIDTH * BOARD_HEIGHT;
 
 	static const int TOTAL_MINES = 10;
 
