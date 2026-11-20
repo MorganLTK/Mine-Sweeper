@@ -32,7 +32,7 @@ int BoardModel::nearbyMinesCount(int x, int y) const {
 	return count;
 };
 
-Cell BoardModel::getCellStateAt(int x, int y) const {
+Cell BoardModel::getCellAt(int x, int y) const {
 	return BoardModel::board[x][y];
 };
 

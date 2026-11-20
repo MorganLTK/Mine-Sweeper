@@ -24,7 +24,7 @@ public:
 
 	int nearbyMinesCount(int x, int y) const;
 
-	Cell getCellStateAt(int x, int y) const;
+	Cell getCellAt(int x, int y) const;
 
 private:
 	
