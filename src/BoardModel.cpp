@@ -9,6 +9,11 @@ void BoardModel::initializeBoard() {
 	}
 };
 
+void BoardModel::generateRandomMines() {
+
+};
+
+
 bool BoardModel::isMineAt(int x, int y) const{
 	return BoardModel::board[x][y].isMine;
 };
@@ -30,6 +35,14 @@ int BoardModel::nearbyMinesCount(int x, int y) const {
 		}
 	}
 	return count;
+};
+
+void BoardModel::revealCellAt(int x, int y) {
+	board[x][y].isHidden = false;
+};
+
+void BoardModel::setCellState(int x, int y, Cell::State state) {
+	board[x][y].state = state;
 };
 
 Cell BoardModel::getCellAt(int x, int y) const {

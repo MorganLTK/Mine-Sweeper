@@ -2,7 +2,7 @@
 #include "DefaultView.hpp"
 
 void DefaultView::draw(const BoardModel& model) {
-
+	ClearBackground(BLACK);
     //board cells
     for (int i {0}; i < BoardModel::BOARD_WIDTH; i++) {
 		for (int j{ 0 }; j < BoardModel::BOARD_HEIGHT; j++) {
@@ -15,7 +15,7 @@ void DefaultView::draw(const BoardModel& model) {
 			if (model.getCellAt(i, j).isHidden) {
 				cellFillColor = RED ;
 			}
-			else {
+			else{
 				cellFillColor = BLANK;
 			}
 			DrawRectangleRec(BoardLayout::cellRect(i, j), cellFillColor);

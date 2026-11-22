@@ -3,9 +3,9 @@
 #include <cassert>
 
 Rectangle BoardLayout::board() {
-    float width = BoardModel::BOARD_WIDTH * CellSize;
-	float height = BoardModel::BOARD_HEIGHT * CellSize; 
-    return { Left, Top, width, height };
+    float width = BoardModel::BOARD_WIDTH * CELL_SIZE;
+	float height = BoardModel::BOARD_HEIGHT * CELL_SIZE; 
+    return { LEFT, TOP, width, height };
 }
 
 Rectangle BoardLayout::cellRect(int row, int column) {
@@ -15,10 +15,10 @@ Rectangle BoardLayout::cellRect(int row, int column) {
 
    
 
-    float x = Left + (row * CellSize);
-    float y = Top + (column * CellSize);
+    float x = LEFT + (row * CELL_SIZE);
+    float y = TOP + (column * CELL_SIZE);
 
-    return { x, y, CellSize, CellSize };
+    return { x, y, CELL_SIZE, CELL_SIZE };
 
 }
 
@@ -28,9 +28,9 @@ std::optional<Vector2> BoardLayout::cellAt(Vector2 point) {
         return std::nullopt;
     }
 
-    int column = (point.x - Left) / CellSize;
-    int row = (point.y - Top) / CellSize;
+    int x = (point.x - LEFT) / CELL_SIZE;
+    int y = (point.y - TOP) / CELL_SIZE;
 
-    Vector2 pos = { column, row };
-    return pos;
+   
+    return Vector2{ (float)x, (float)y };
 }

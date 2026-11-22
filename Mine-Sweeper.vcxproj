@@ -305,6 +305,7 @@
     <ClInclude Include="src\BoardModel.hpp" />
     <ClInclude Include="src\DefaultView.hpp" />
     <ClInclude Include="src\Interfaces.hpp" />
+    <ClInclude Include="src\RaylibController.hpp" />
     <ClInclude Include="src\resource_dir.h" />
   </ItemGroup>
   <ItemGroup>
@@ -312,6 +313,7 @@
     <ClCompile Include="src\BoardModel.cpp" />
     <ClCompile Include="src\DefaultView.cpp" />
     <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\RaylibController.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="src\icon.ico" />

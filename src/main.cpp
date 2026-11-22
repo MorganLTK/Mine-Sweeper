@@ -10,12 +10,14 @@ by Jeffery Myers is marked with CC0 1.0. To view a copy of this license, visit h
 #include "raylib.h"
 #include "BoardModel.hpp"
 #include "DefaultView.hpp"
+#include "RaylibController.hpp"
 #include "resource_dir.h"	// utility header for SearchAndSetResourceDir
 
 
 
 int run() {
     BoardModel model;
+    RaylibController controller;
 	model.initializeBoard();
 
     InitWindow(DefaultView::windowW(), DefaultView::windowH(), "Mine Sweeper");
@@ -26,6 +28,8 @@ int run() {
         DefaultView view;
 
         while (!WindowShouldClose()) {
+            controller.handleInput(model);
+
             BeginDrawing();
             view.draw(model);
             EndDrawing();
