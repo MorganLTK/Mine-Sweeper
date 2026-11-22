@@ -10,7 +10,7 @@ void RaylibController::handleInput(BoardModel& model) {
     
         std::optional<Vector2> cell = BoardLayout::cellAt(GetMousePosition());
         std::cout << "Left Click Pressed"; 
-        if (cell.has_value()) {                    
+        if (cell.has_value() && model.getCellAt((int)cell.value().x, (int)cell.value().y).state != Cell::State::FLAGGED) {
             model.revealCellAt((int)cell.value().x, (int)cell.value().y);
         }
     }
@@ -20,9 +20,19 @@ void RaylibController::handleInput(BoardModel& model) {
         std::optional<Vector2> cell = BoardLayout::cellAt(GetMousePosition());
         std::cout << "Right Click Pressed";
         if (cell.has_value()) {
+            Cell currentCell = model.getCellAt((int)cell.value().x, (int)cell.value().y);
 
-            model.setCellState((int)cell.value().x, (int)cell.value().y, Cell::State::FLAGGED);
-
+            if (currentCell.state == Cell::State::UNSURE) {
+                model.setCellState((int)cell.value().x, (int)cell.value().y, Cell::State::NONE);
+            }
+            else if (currentCell.state == Cell::State::FLAGGED) {
+                model.setCellState((int)cell.value().x, (int)cell.value().y, Cell::State::UNSURE);
+            }
+            else if (currentCell.state == Cell::State::NONE) {
+                model.setCellState((int)cell.value().x, (int)cell.value().y, Cell::State::FLAGGED);
+            }
+            
+          
         }
     }
 }

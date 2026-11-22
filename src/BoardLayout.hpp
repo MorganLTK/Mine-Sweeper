@@ -13,5 +13,7 @@ struct BoardLayout {
  
     static Rectangle cellRect(int row, int column);
 
+    static Vector2 cellCenter(int row, int column);
+
     static std::optional<Vector2> cellAt(Vector2 point);
 };

@@ -7,36 +7,45 @@ void DefaultView::draw(const BoardModel& model) {
     for (int i {0}; i < BoardModel::BOARD_WIDTH; i++) {
 		for (int j{ 0 }; j < BoardModel::BOARD_HEIGHT; j++) {
 						
-			
+			Cell currentCell = model.getCellAt(i, j);
 			
 
 			Color cellFillColor{ BLANK };
-			
-			if (model.getCellAt(i, j).isHidden) {
-				cellFillColor = RED ;
-			}
-			else{
-				cellFillColor = BLANK;
-			}
-			DrawRectangleRec(BoardLayout::cellRect(i, j), cellFillColor);
-
-
 			Color cellLineColor{ BLANK };
-			switch (model.getCellAt(i,j).state)
-			{
-			case Cell::State::FLAGGED:
-				cellLineColor = YELLOW;
-				break;
+			if (currentCell.isHidden) {
+				cellFillColor = RED ;
 
-			case Cell::State::UNSURE:
-				cellLineColor = BLUE;
-				break;
+				
+				switch (currentCell.state)
+				{
+				case Cell::State::FLAGGED:
+					cellLineColor = YELLOW;
+					break;
 
-			case Cell::State::NONE:
-				cellLineColor = BLANK;
-				break;
+				case Cell::State::UNSURE:
+					cellLineColor = BLUE;
+					break;
+
+				case Cell::State::NONE:
+					cellLineColor = BLANK;
+					break;
+				}
+
+			}
+			else if (!currentCell.isHidden){
+				cellFillColor = BLANK;
+
+				if (currentCell.isMine) {
+					cellFillColor = YELLOW;
+				}
+				else {
+					
+					DrawText(TextFormat("%i", model.nearbyMinesCount(i, j)), BoardLayout::cellCenter(i, j).x, BoardLayout::cellCenter(i, j).y, 12, BLUE);
+				}
 			}
 			
+			DrawRectangleRec(BoardLayout::cellRect(i, j), cellFillColor);
+		
 			DrawRectangleLinesEx(BoardLayout::cellRect(i, j ), 2, cellLineColor);
 		}            
     }

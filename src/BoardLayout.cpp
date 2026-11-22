@@ -22,6 +22,17 @@ Rectangle BoardLayout::cellRect(int row, int column) {
 
 }
 
+Vector2 BoardLayout::cellCenter(int row, int column) {
+
+    assert(row >= 0 && row < BoardModel::BOARD_WIDTH);
+    assert(column >= 0 && column < BoardModel::BOARD_HEIGHT);
+
+    float x = LEFT + (row * CELL_SIZE) + CELL_SIZE/2;
+    float y = TOP + (column * CELL_SIZE) + CELL_SIZE / 2;
+
+    return { x, y };
+}
+
 std::optional<Vector2> BoardLayout::cellAt(Vector2 point) {
 
     if (!CheckCollisionPointRec(point, board())) {

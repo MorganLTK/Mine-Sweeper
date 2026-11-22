@@ -1,5 +1,9 @@
 #include "BoardModel.hpp"
-
+#include <vector>
+#include <utility>
+#include <algorithm>
+#include <random>
+#include <iterator>
 
 void BoardModel::initializeBoard() {
 	for (int x = 0; x < BoardModel::BOARD_WIDTH; x++) {
@@ -10,7 +14,30 @@ void BoardModel::initializeBoard() {
 };
 
 void BoardModel::generateRandomMines() {
+	//vector of all cell positions
+	std::vector<std::pair<int, int>> positions;
 
+	for (int x = 0; x < BOARD_WIDTH; x++) {
+		for (int y = 0; y < BOARD_HEIGHT; y++) {
+			positions.push_back({ x, y });
+		}
+	}
+
+	//vector for randomly selected mine positions
+	std::vector<std::pair<int, int>> minePositions;
+
+	//creating and seeding random 
+	std::random_device rd;
+	std::mt19937 ran(rd());
+
+
+	//getting random elements in the cell array and adding them to the vector
+	std::sample(positions.begin(),positions.end(),std::back_inserter(minePositions),TOTAL_MINES,ran);
+
+	//looping through selected positions and setting them to mines
+	for (const auto& position : minePositions) {
+		board[position.first][position.second].isMine = true;
+	}
 };
 
 

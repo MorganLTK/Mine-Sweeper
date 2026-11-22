@@ -19,6 +19,7 @@ int run() {
     BoardModel model;
     RaylibController controller;
 	model.initializeBoard();
+    model.generateRandomMines();
 
     InitWindow(DefaultView::windowW(), DefaultView::windowH(), "Mine Sweeper");
     SetTargetFPS(60);
