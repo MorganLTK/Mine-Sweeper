@@ -38,6 +38,11 @@ void BoardModel::generateRandomMines() {
 	}
 };
 
+void BoardModel::startGame() {
+	initializeBoard();
+	generateRandomMines();
+}
+
 
 bool BoardModel::isMineAt(int x, int y) const{
 	return BoardModel::board[x][y].isMine;

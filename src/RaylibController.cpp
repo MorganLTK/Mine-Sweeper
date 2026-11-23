@@ -7,12 +7,15 @@ void RaylibController::handleInput(BoardModel& model) {
 
     //mouse input
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-    
+
         std::optional<Vector2> cell = BoardLayout::cellAt(GetMousePosition());
-		Cell clickedCell = model.getCellAt((int)cell.value().x, (int)cell.value().y);
-        
-        if (cell.has_value() && clickedCell.state != Cell::State::FLAGGED) {
-            model.revealCellAt((int)cell.value().x, (int)cell.value().y);
+        if (cell.has_value()) {
+            Cell clickedCell = model.getCellAt((int)cell.value().x, (int)cell.value().y);
+
+            if (clickedCell.state != Cell::State::FLAGGED) {
+                model.revealCellAt((int)cell.value().x, (int)cell.value().y);
+            }
+
         }
     }
 
@@ -35,6 +38,10 @@ void RaylibController::handleInput(BoardModel& model) {
             
           
         }
+    }
+
+    if (IsKeyPressed(KEY_R)) {
+        model.startGame();
     }
 
     if (IsKeyPressed(KEY_ONE)) {

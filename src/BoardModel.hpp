@@ -10,7 +10,7 @@ struct Cell {
 
 class BoardModel {
 public:
-	static constexpr int BOARD_WIDTH = 20;
+	static constexpr int BOARD_WIDTH = 9;
 	static constexpr int BOARD_HEIGHT = 9;
 	static constexpr int BOARD_SIZE = BOARD_WIDTH * BOARD_HEIGHT;
 
@@ -23,6 +23,8 @@ public:
 	void initializeBoard();
 
 	void generateRandomMines();
+
+	void startGame();
 	
 	void revealCellAt(int x, int y);
 

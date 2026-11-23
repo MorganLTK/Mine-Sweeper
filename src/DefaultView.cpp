@@ -59,6 +59,6 @@ void DefaultView::draw(const BoardModel& model) {
     }
 }
 
-int DefaultView::windowW() { return 1920; }
+int DefaultView::windowW() { return BoardLayout::board().width + BoardLayout::CELL_SIZE/2; }
 
-int DefaultView::windowH() { return 1080; }
+int DefaultView::windowH() { return BoardLayout::board().height + BoardLayout::CELL_SIZE/2; }

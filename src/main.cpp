@@ -18,8 +18,7 @@ by Jeffery Myers is marked with CC0 1.0. To view a copy of this license, visit h
 int run() {
     BoardModel model;
     RaylibController controller;
-	model.initializeBoard();
-    model.generateRandomMines();
+    model.startGame();
 
     InitWindow(DefaultView::windowW(), DefaultView::windowH(), "Mine Sweeper");
     SetTargetFPS(60);
