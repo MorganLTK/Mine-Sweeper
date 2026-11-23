@@ -27,8 +27,13 @@ void DefaultView::draw(const BoardModel& model) {
 					break;
 
 				case Cell::State::NONE:
-					cellLineColor = BLANK;
+					cellLineColor = BLACK;
 					break;
+				}
+
+				if (model.debugMode && currentCell.isMine) {
+					
+					cellFillColor = YELLOW;
 				}
 
 			}
@@ -44,9 +49,14 @@ void DefaultView::draw(const BoardModel& model) {
 				}
 			}
 			
+			
 			DrawRectangleRec(BoardLayout::cellRect(i, j), cellFillColor);
-		
+			
 			DrawRectangleLinesEx(BoardLayout::cellRect(i, j ), 2, cellLineColor);
+
+			if(model.debugMode){
+				DrawText(TextFormat("%i", model.nearbyMinesCount(i, j)), BoardLayout::cellCenter(i, j).x, BoardLayout::cellCenter(i, j).y, 12, BLUE);
+			}
 		}            
     }
 }

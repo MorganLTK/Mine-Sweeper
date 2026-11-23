@@ -54,11 +54,11 @@ int BoardModel::nearbyMinesCount(int x, int y) const {
 			int nx = x + dx;
 			int ny = y + dy;
 
-			if (isPointValid(nx, ny)) {
-				if (board[nx][ny].isMine) {
-					count++;
-				}
+
+			if (isPointValid(nx, ny) && board[nx][ny].isMine) {
+				count++;
 			}
+
 		}
 	}
 	return count;
@@ -66,6 +66,23 @@ int BoardModel::nearbyMinesCount(int x, int y) const {
 
 void BoardModel::revealCellAt(int x, int y) {
 	board[x][y].isHidden = false;
+
+	if (nearbyMinesCount(x, y) == 0 && !board[x][y].isMine) {
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dy = -1; dy <= 1; dy++) {
+				int nx = x + dx;
+				int ny = y + dy;
+				if (dx == 0 && dy == 0 || !board[nx][ny].isHidden || board[nx][ny].state == Cell::State::FLAGGED)   continue;
+
+				
+
+				if (isPointValid(nx, ny)) {
+					revealCellAt(nx, ny);
+				}
+			}
+		}
+	}
+	
 };
 
 void BoardModel::setCellState(int x, int y, Cell::State state) {

@@ -16,6 +16,8 @@ public:
 
 	static const int TOTAL_MINES = 10;
 
+	bool debugMode = false;
+
 	enum class GameState { PLAYING, WON, LOST };
 
 	void initializeBoard();

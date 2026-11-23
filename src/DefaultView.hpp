@@ -5,6 +5,7 @@
 class DefaultView : public View {
 public:
     
+
     //Render current model
     void draw(const BoardModel& model) override;
 

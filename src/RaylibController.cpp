@@ -1,7 +1,7 @@
 #include "RaylibController.hpp"
 #include "raylib.h"
 #include "BoardLayout.hpp"
-#include <iostream>
+
 
 void RaylibController::handleInput(BoardModel& model) {
 
@@ -9,7 +9,7 @@ void RaylibController::handleInput(BoardModel& model) {
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
     
         std::optional<Vector2> cell = BoardLayout::cellAt(GetMousePosition());
-        std::cout << "Left Click Pressed"; 
+       
         if (cell.has_value() && model.getCellAt((int)cell.value().x, (int)cell.value().y).state != Cell::State::FLAGGED) {
             model.revealCellAt((int)cell.value().x, (int)cell.value().y);
         }
@@ -18,7 +18,7 @@ void RaylibController::handleInput(BoardModel& model) {
     if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
 
         std::optional<Vector2> cell = BoardLayout::cellAt(GetMousePosition());
-        std::cout << "Right Click Pressed";
+        
         if (cell.has_value()) {
             Cell currentCell = model.getCellAt((int)cell.value().x, (int)cell.value().y);
 
@@ -34,5 +34,9 @@ void RaylibController::handleInput(BoardModel& model) {
             
           
         }
+    }
+
+    if (IsKeyPressed(KEY_ONE)) {
+		model.debugMode = !model.debugMode;
     }
 }
