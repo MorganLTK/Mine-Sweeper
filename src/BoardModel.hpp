@@ -10,11 +10,11 @@ struct Cell {
 
 class BoardModel {
 public:
-	static constexpr int BOARD_WIDTH = 9;
+	static constexpr int BOARD_WIDTH = 20;
 	static constexpr int BOARD_HEIGHT = 9;
 	static constexpr int BOARD_SIZE = BOARD_WIDTH * BOARD_HEIGHT;
 
-	static const int TOTAL_MINES = 10;
+	static const int TOTAL_MINES = 20;
 
 	bool debugMode = false;
 

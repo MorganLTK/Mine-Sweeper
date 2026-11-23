@@ -1,7 +1,5 @@
 #include "BoardModel.hpp"
 #include <vector>
-#include <utility>
-#include <algorithm>
 #include <random>
 #include <iterator>
 
@@ -47,18 +45,15 @@ bool BoardModel::isMineAt(int x, int y) const{
 
 int BoardModel::nearbyMinesCount(int x, int y) const {
 	int count = 0;
-	for (int dx = -1; dx <= 1; dx++) {
-		for (int dy = -1; dy <= 1; dy++) {
-			if (dx == 0 && dy == 0) continue;
+	for (int i = -1; i <= 1; i++) {
+		for (int j = -1; j <= 1; j++) {
+			if (i == 0 && j == 0) continue;
 
-			int nx = x + dx;
-			int ny = y + dy;
+			int ix = x + i;
+			int jy = y + j;
 
 
-			if (isPointValid(nx, ny) && board[nx][ny].isMine) {
-				count++;
-			}
-
+			if (isPointValid(ix, jy) && board[ix][jy].isMine) count++;		
 		}
 	}
 	return count;
@@ -68,17 +63,18 @@ void BoardModel::revealCellAt(int x, int y) {
 	board[x][y].isHidden = false;
 
 	if (nearbyMinesCount(x, y) == 0 && !board[x][y].isMine) {
-		for (int dx = -1; dx <= 1; dx++) {
-			for (int dy = -1; dy <= 1; dy++) {
-				int nx = x + dx;
-				int ny = y + dy;
-				if (dx == 0 && dy == 0 || !board[nx][ny].isHidden || board[nx][ny].state == Cell::State::FLAGGED)   continue;
+		for (int i = -1; i <= 1; i++) {
+			for (int j = -1; j <= 1; j++) {
+				int ix = x + i;
+				int jy = y + j;
+
+				// Skip the current cell, flagged cells, and already revealed cells
+				if (i == 0 && j == 0 || !board[ix][jy].isHidden || board[ix][jy].state == Cell::State::FLAGGED)   continue;
 
 				
 
-				if (isPointValid(nx, ny)) {
-					revealCellAt(nx, ny);
-				}
+				if (isPointValid(ix, jy)) revealCellAt(ix, jy);
+				
 			}
 		}
 	}

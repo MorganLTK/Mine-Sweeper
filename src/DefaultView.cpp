@@ -12,6 +12,7 @@ void DefaultView::draw(const BoardModel& model) {
 
 			Color cellFillColor{ BLANK };
 			Color cellLineColor{ BLANK };
+
 			if (currentCell.isHidden) {
 				cellFillColor = RED ;
 
@@ -31,8 +32,7 @@ void DefaultView::draw(const BoardModel& model) {
 					break;
 				}
 
-				if (model.debugMode && currentCell.isMine) {
-					
+				if (model.debugMode && currentCell.isMine) {					
 					cellFillColor = YELLOW;
 				}
 
@@ -43,10 +43,7 @@ void DefaultView::draw(const BoardModel& model) {
 				if (currentCell.isMine) {
 					cellFillColor = YELLOW;
 				}
-				else {
-					
-					DrawText(TextFormat("%i", model.nearbyMinesCount(i, j)), BoardLayout::cellCenter(i, j).x, BoardLayout::cellCenter(i, j).y, 12, BLUE);
-				}
+				
 			}
 			
 			
@@ -54,7 +51,8 @@ void DefaultView::draw(const BoardModel& model) {
 			
 			DrawRectangleLinesEx(BoardLayout::cellRect(i, j ), 2, cellLineColor);
 
-			if(model.debugMode){
+		
+			if(model.debugMode || !currentCell.isHidden){
 				DrawText(TextFormat("%i", model.nearbyMinesCount(i, j)), BoardLayout::cellCenter(i, j).x, BoardLayout::cellCenter(i, j).y, 12, BLUE);
 			}
 		}            
