@@ -10,7 +10,7 @@ struct Cell {
 
 class BoardModel {
 public:
-	static constexpr int BOARD_WIDTH = 9;
+	static constexpr int BOARD_WIDTH = 15;
 	static constexpr int BOARD_HEIGHT = 9;
 	static constexpr int BOARD_SIZE = BOARD_WIDTH * BOARD_HEIGHT;
 
@@ -20,17 +20,29 @@ public:
 
 	enum class GameState { PLAYING, WON, LOST };
 
+	GameState gameState = GameState::PLAYING;
+
 	void initializeBoard();
 
 	void generateRandomMines();
 
 	void startGame();
+
+	bool isWinConditionMet() const;
+
+	void flagAllMines();
+
+	void markAllWrongFlags();
+
+	void onGameLost();
+
+	void onGameWon();
+
+	void checkForWinCondition();
 	
 	void revealCellAt(int x, int y);
 
 	void setCellState(int x, int y, Cell::State state);
-
-	bool isMineAt(int x, int y) const;
 
 	int nearbyMinesCount(int x, int y) const;
 

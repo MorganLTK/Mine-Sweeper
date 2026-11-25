@@ -5,6 +5,19 @@
 
 void RaylibController::handleInput(BoardModel& model) {
 
+    //keyboard input
+    if (IsKeyPressed(KEY_R)) {
+        model.startGame();
+    }
+
+    if (IsKeyPressed(KEY_ONE)) {
+        model.debugMode = !model.debugMode;
+    }
+
+	if (model.gameState != BoardModel::GameState::PLAYING) {
+		return;
+	}
+
     //mouse input
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
 
@@ -40,11 +53,5 @@ void RaylibController::handleInput(BoardModel& model) {
         }
     }
 
-    if (IsKeyPressed(KEY_R)) {
-        model.startGame();
-    }
-
-    if (IsKeyPressed(KEY_ONE)) {
-		model.debugMode = !model.debugMode;
-    }
+    
 }

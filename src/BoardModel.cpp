@@ -9,6 +9,8 @@ void BoardModel::initializeBoard() {
 			board[x][y] = Cell(true, false, Cell::State::NONE);
 		}
 	}
+
+	
 };
 
 void BoardModel::generateRandomMines() {
@@ -36,6 +38,8 @@ void BoardModel::generateRandomMines() {
 	for (const auto& position : minePositions) {
 		board[position.first][position.second].isMine = true;
 	}
+
+	gameState = GameState::PLAYING;
 };
 
 void BoardModel::startGame() {
@@ -43,10 +47,6 @@ void BoardModel::startGame() {
 	generateRandomMines();
 }
 
-
-bool BoardModel::isMineAt(int x, int y) const{
-	return BoardModel::board[x][y].isMine;
-};
 
 int BoardModel::nearbyMinesCount(int x, int y) const {
 	int count = 0;
@@ -66,6 +66,10 @@ int BoardModel::nearbyMinesCount(int x, int y) const {
 
 void BoardModel::revealCellAt(int x, int y) {
 	board[x][y].isHidden = false;
+	if (board[x][y].isMine) {
+		onGameLost();
+	}
+	
 
 	if (nearbyMinesCount(x, y) == 0 && !board[x][y].isMine) {
 		for (int i = -1; i <= 1; i++) {
@@ -83,11 +87,59 @@ void BoardModel::revealCellAt(int x, int y) {
 			}
 		}
 	}
-	
+
+	checkForWinCondition();
+};
+
+void BoardModel::onGameLost() {
+	gameState = GameState::LOST;
+	markAllWrongFlags();
+};
+
+void BoardModel::onGameWon() {
+	gameState = GameState::WON;
+	flagAllMines();
+};
+
+void BoardModel::checkForWinCondition() {
+	if (isWinConditionMet()) {
+		onGameWon();
+	}
+};
+
+void BoardModel::markAllWrongFlags() {
+	for (int i = 0; i < BOARD_WIDTH; i++) {
+		for (int j = 0; j < BOARD_HEIGHT; j++) {
+			if (board[i][j].state == Cell::State::FLAGGED && !board[i][j].isMine) {
+				board[i][j].state = Cell::State::UNSURE;
+			}
+		}
+	}
+};
+
+bool BoardModel::isWinConditionMet() const {
+	for (int i = 0; i < BOARD_WIDTH; i++) {
+		for (int j = 0; j < BOARD_HEIGHT; j++) {
+			if (board[i][j].isHidden && !board[i][j].isMine) {
+				return false;
+			}
+		}
+	}
+	return true;
+}
+
+void BoardModel::flagAllMines() {
+	for (int i = 0; i < BOARD_WIDTH; i++) {
+		for (int j = 0; j < BOARD_HEIGHT; j++) {
+			if (board[i][j].isMine) {
+				board[i][j].state = Cell::State::FLAGGED;
+			}
+		}
+	}
 };
 
 void BoardModel::setCellState(int x, int y, Cell::State state) {
-	board[x][y].state = state;
+	board[x][y].state = state;	
 };
 
 Cell BoardModel::getCellAt(int x, int y) const {
