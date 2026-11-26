@@ -4,19 +4,23 @@ void GameManager::update() {
 	
 	switch (currentScreen) {
 	case GameScreen::MAIN_MENU:
-		
+		menuModel.update();
+		menuController.handleInput(menuModel);
 		break;
 	case GameScreen::DIFFICULTY_SELECT:
-		
+		menuModel.update();
+		menuController.handleInput(menuModel);
 		break;
 	case GameScreen::GAME:
-		controller.handleInput(boardModel);
+		boardController.handleInput(boardModel);
 		break;
 	case GameScreen::PAUSE_MENU:
-		
+		menuModel.update();
+		menuController.handleInput(menuModel);
 		break;
 	case GameScreen::GAME_OVER:
-		
+		menuModel.update();
+		menuController.handleInput(menuModel);
 		break;
 	}
 }
@@ -42,19 +46,27 @@ void GameManager::draw() {
 }
 
 void GameManager::initialize() {
-	currentScreen = GameScreen::GAME;
+	currentScreen = GameScreen::MAIN_MENU;
 	boardModel.startGame();
 	setMenuButtonActions();
 }
 
 void GameManager::setMenuButtonActions() {
+	//Main Menu
 	menuModel.setMenuButtonAction(0, 0, [this]() { currentScreen = GameScreen::DIFFICULTY_SELECT; });
-	menuModel.setMenuButtonAction(0, 1, [this]() { CloseWindow(); });
+	menuModel.setMenuButtonAction(0, 1, [this]() { shouldExit = true; });
+
+	//Difficulty Select
 	menuModel.setMenuButtonAction(1, 0, [this]() { boardModel.startGame(); currentScreen = GameScreen::GAME; });
 	menuModel.setMenuButtonAction(1, 1, [this]() { currentScreen = GameScreen::MAIN_MENU; });
 	menuModel.setMenuButtonAction(1, 2, [this]() { currentScreen = GameScreen::MAIN_MENU; });
+	menuModel.setMenuButtonAction(1, 3, [this]() { currentScreen = GameScreen::MAIN_MENU; });
+	
+	//Pause Menu
 	menuModel.setMenuButtonAction(2, 0, [this]() { currentScreen = GameScreen::GAME; });
 	menuModel.setMenuButtonAction(2, 1, [this]() { currentScreen = GameScreen::MAIN_MENU; });
+
+	//Game End
 	menuModel.setMenuButtonAction(3, 0, [this]() { boardModel.startGame(); currentScreen = GameScreen::GAME; });
 	menuModel.setMenuButtonAction(3, 1, [this]() { currentScreen = GameScreen::MAIN_MENU; });
 }

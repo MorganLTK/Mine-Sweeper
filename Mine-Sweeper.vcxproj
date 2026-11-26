@@ -306,6 +306,9 @@
     <ClInclude Include="src\DefaultView.hpp" />
     <ClInclude Include="src\GameManager.hpp" />
     <ClInclude Include="src\Interfaces.hpp" />
+    <ClInclude Include="src\MenuController.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
     <ClInclude Include="src\MenuModel.hpp" />
     <ClInclude Include="src\MenuView.hpp" />
     <ClInclude Include="src\BoardController.hpp">
@@ -320,6 +323,7 @@
     <ClCompile Include="src\GameManager.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\BoardController.cpp" />
+    <ClCompile Include="src\MenuController.cpp" />
     <ClCompile Include="src\MenuModel.cpp" />
     <ClCompile Include="src\MenuView.cpp" />
   </ItemGroup>

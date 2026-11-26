@@ -1,11 +1,10 @@
 #pragma once
-#include "raylib.h"
 #include "Interfaces.hpp"
-#include "BoardModel.hpp"
 
- class BoardController : public Controller {
- public:
+class BoardController : public Controller {
+public:
+	BoardController() = default;
    
     void handleInput(GameModel& model) override;
- };
+};
     

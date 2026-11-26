@@ -13,6 +13,7 @@ public:
 	bool isMouseOver(Vector2 mousePos) const;
 	void checkForClick();
 	void onClicked() const;
+	void setIsPressed(bool pressed) { isPressed = pressed; }
 	void setAction(std::function<void()> action) { this->action = action; }
 
 private:

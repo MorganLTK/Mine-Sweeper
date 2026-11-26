@@ -5,6 +5,7 @@
 #include "BoardController.hpp"
 #include "MenuModel.hpp"
 #include "MenuView.hpp"
+#include "MenuController.hpp"
 #include "Interfaces.hpp"
 
 enum class GameScreen {
@@ -17,22 +18,26 @@ enum class GameScreen {
 
 class GameManager {
 public:
+    
     void initialize();
-	
-
     void update();
     void draw();
 	void setMenuButtonActions();
 
+    GameScreen getCurrentScreen() { return currentScreen; }
+    bool getShouldExit() { return shouldExit; }
+
+
+private:
+
+    bool shouldExit = false;
+
+    MenuController menuController{this};
     GameScreen currentScreen;
     BoardModel boardModel;
     MenuModel menuModel;
-    BoardController controller;
+    BoardController boardController;
     DefaultView boardView;
     MenuView menuView;
-
-private:
-   
-   
-	
+ 
 };

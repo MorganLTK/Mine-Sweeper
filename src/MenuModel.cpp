@@ -1,5 +1,5 @@
 #include "MenuModel.hpp"
-
+#include <span>
 
 //MenuButton implementation
 void MenuButton::draw() const {
@@ -12,7 +12,9 @@ bool MenuButton::isMouseOver(Vector2 mousePos) const {
 }
 
 void MenuButton::onClicked() const {
-	action();
+	if (action) {
+		action();
+	}
 }
 
 void MenuButton::checkForClick(){
@@ -23,7 +25,13 @@ void MenuButton::checkForClick(){
 }
 
 void MenuModel::update() {
-	// Update logic for the menu model, if needed.
+
+	std::span<MenuButton> allButtons[] = { mainMenuButtons, difficultyButtons, pauseMenuButtons, gameOverButtons };
+	for (auto arr : allButtons) {
+		for (MenuButton& button : arr) {
+			button.checkForClick();
+		}
+	}
 }
 
 void MenuModel::setMenuButtonAction(int menuIndex, int buttonIndex, std::function<void()> action) {

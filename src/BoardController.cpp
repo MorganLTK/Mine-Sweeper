@@ -1,7 +1,7 @@
 #include "BoardController.hpp"
 #include "raylib.h"
 #include "BoardLayout.hpp"
-
+#include "BoardModel.hpp"
 
 void BoardController::handleInput(GameModel& model) {
     BoardModel* boardModel = dynamic_cast<BoardModel*>(&model);

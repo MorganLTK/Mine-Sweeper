@@ -17,12 +17,9 @@ by Jeffery Myers is marked with CC0 1.0. To view a copy of this license, visit h
 
 
 int run() {
-    BoardModel* model = new BoardModel();
-    
-    BoardController controller;
-    model->startGame();
-
-	GameManager gameManager;
+	
+	
+    GameManager gameManager;
 	gameManager.initialize();
     InitWindow(DefaultView::windowW(), DefaultView::windowH(), "Mine Sweeper");
     SetTargetFPS(60);
@@ -31,7 +28,7 @@ int run() {
         // The View's textures must live entirely within the Window's lifetime.
         DefaultView view;
 
-        while (!WindowShouldClose()) {
+        while (!WindowShouldClose() && !gameManager.getShouldExit()) {
             gameManager.update();
 
             BeginDrawing();
