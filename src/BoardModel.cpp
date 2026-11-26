@@ -9,8 +9,6 @@ void BoardModel::initializeBoard() {
 			board[x][y] = Cell(true, false, Cell::State::NONE);
 		}
 	}
-
-	
 };
 
 void BoardModel::generateRandomMines() {

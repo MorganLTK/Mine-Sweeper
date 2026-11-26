@@ -15,3 +15,9 @@ public:
 
     virtual void handleInput(BoardModel& model) = 0;
 };
+
+/*class Model {
+public:
+	virtual ~Model() = default;
+	virtual void update() = 0;
+};*/

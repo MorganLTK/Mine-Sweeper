@@ -304,16 +304,22 @@
     <ClInclude Include="src\BoardLayout.hpp" />
     <ClInclude Include="src\BoardModel.hpp" />
     <ClInclude Include="src\DefaultView.hpp" />
+    <ClInclude Include="src\GameManager.hpp" />
     <ClInclude Include="src\Interfaces.hpp" />
+    <ClInclude Include="src\MenuModel.hpp" />
+    <ClInclude Include="src\MenuView.hpp" />
     <ClInclude Include="src\RaylibController.hpp" />
     <ClInclude Include="src\resource_dir.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\BoardLayout.cpp" />
     <ClCompile Include="src\BoardModel.cpp" />
-    <ClCompile Include="src\DefaultView.cpp" />
+    <ClCompile Include="src\BoardView.cpp" />
+    <ClCompile Include="src\GameManager.cpp" />
     <ClCompile Include="src\main.cpp" />
-    <ClCompile Include="src\RaylibController.cpp" />
+    <ClCompile Include="src\BoardController.cpp" />
+    <ClCompile Include="src\MenuModel.cpp" />
+    <ClCompile Include="src\MenuView.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="src\icon.ico" />
