@@ -3,6 +3,9 @@
 #include <random>
 #include <iterator>
 
+void BoardModel::update() {
+	//no need to update the model every frame, only when the user interacts with it
+}
 void BoardModel::initializeBoard() {
 	for (int x = 0; x < BoardModel::BOARD_WIDTH; x++) {
 		for (int y = 0; y < BoardModel::BOARD_HEIGHT; y++) {
@@ -46,7 +49,7 @@ void BoardModel::startGame() {
 }
 
 
-int BoardModel::nearbyMinesCount(int x, int y) const {
+int BoardModel::nearbyMinesCount(int x, int y){
 	int count = 0;
 	for (int i = -1; i <= 1; i++) {
 		for (int j = -1; j <= 1; j++) {
@@ -62,7 +65,7 @@ int BoardModel::nearbyMinesCount(int x, int y) const {
 	return count;
 };
 
-void BoardModel::revealCellAt(int x, int y) {
+void BoardModel::revealCellAt(int x, int y){
 	board[x][y].isHidden = false;
 	if (board[x][y].isMine) {
 		onGameLost();
@@ -87,6 +90,10 @@ void BoardModel::revealCellAt(int x, int y) {
 	}
 
 	checkForWinCondition();
+};
+
+void BoardModel::setCellHidden(int x, int y, bool isHidden) {
+	board[x][y].isHidden = isHidden;
 };
 
 void BoardModel::onGameLost() {
@@ -140,7 +147,7 @@ void BoardModel::setCellState(int x, int y, Cell::State state) {
 	board[x][y].state = state;	
 };
 
-Cell BoardModel::getCellAt(int x, int y) const {
+Cell BoardModel::getCellAt(int x, int y){
 	return BoardModel::board[x][y];
 };
 

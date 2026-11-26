@@ -2,8 +2,10 @@
 #include "raylib.h"
 #include "BoardModel.hpp"
 #include "DefaultView.hpp"
-#include "RaylibController.hpp"
+#include "BoardController.hpp"
 #include "MenuModel.hpp"
+#include "MenuView.hpp"
+#include "Interfaces.hpp"
 
 enum class GameScreen {
     MAIN_MENU,
@@ -15,15 +17,22 @@ enum class GameScreen {
 
 class GameManager {
 public:
+    void initialize();
+	
+
     void update();
     void draw();
 	void setMenuButtonActions();
 
-private:
     GameScreen currentScreen;
-
-    BoardModel model;
-    RaylibController controller;
+    BoardModel boardModel;
+    MenuModel menuModel;
+    BoardController controller;
     DefaultView boardView;
-	MenuModel menuModel;
+    MenuView menuView;
+
+private:
+   
+   
+	
 };

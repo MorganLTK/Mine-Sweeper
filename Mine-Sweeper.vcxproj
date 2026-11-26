@@ -308,7 +308,9 @@
     <ClInclude Include="src\Interfaces.hpp" />
     <ClInclude Include="src\MenuModel.hpp" />
     <ClInclude Include="src\MenuView.hpp" />
-    <ClInclude Include="src\RaylibController.hpp" />
+    <ClInclude Include="src\BoardController.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
     <ClInclude Include="src\resource_dir.h" />
   </ItemGroup>
   <ItemGroup>

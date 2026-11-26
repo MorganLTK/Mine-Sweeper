@@ -10,7 +10,7 @@ void GameManager::update() {
 		
 		break;
 	case GameScreen::GAME:
-		controller.handleInput(model);
+		controller.handleInput(boardModel);
 		break;
 	case GameScreen::PAUSE_MENU:
 		
@@ -24,31 +24,37 @@ void GameManager::update() {
 void GameManager::draw() {
 	switch (currentScreen) {
 	case GameScreen::MAIN_MENU:
-		menuModel.drawMainMenu();
+		menuView.drawMainMenu(menuModel);
 		break;
 	case GameScreen::DIFFICULTY_SELECT:
-		menuModel.drawDifficultySelectMenu();
+		menuView.drawDifficultySelectMenu(menuModel);
 		break;
 	case GameScreen::GAME:
-		boardView.draw(model);
+		boardView.draw(boardModel);
 		break;
 	case GameScreen::PAUSE_MENU:
-		menuModel.drawPauseMenu();
+		menuView.drawPauseMenu(menuModel);
 		break;
 	case GameScreen::GAME_OVER:
-		menuModel.drawGameOverMenu();
+		menuView.drawGameOverMenu(menuModel);
 		break;
 	}
+}
+
+void GameManager::initialize() {
+	currentScreen = GameScreen::GAME;
+	boardModel.startGame();
+	setMenuButtonActions();
 }
 
 void GameManager::setMenuButtonActions() {
 	menuModel.setMenuButtonAction(0, 0, [this]() { currentScreen = GameScreen::DIFFICULTY_SELECT; });
 	menuModel.setMenuButtonAction(0, 1, [this]() { CloseWindow(); });
-	menuModel.setMenuButtonAction(1, 0, [this]() { model.startGame(); currentScreen = GameScreen::GAME; });
+	menuModel.setMenuButtonAction(1, 0, [this]() { boardModel.startGame(); currentScreen = GameScreen::GAME; });
 	menuModel.setMenuButtonAction(1, 1, [this]() { currentScreen = GameScreen::MAIN_MENU; });
 	menuModel.setMenuButtonAction(1, 2, [this]() { currentScreen = GameScreen::MAIN_MENU; });
 	menuModel.setMenuButtonAction(2, 0, [this]() { currentScreen = GameScreen::GAME; });
 	menuModel.setMenuButtonAction(2, 1, [this]() { currentScreen = GameScreen::MAIN_MENU; });
-	menuModel.setMenuButtonAction(3, 0, [this]() { model.startGame(); currentScreen = GameScreen::GAME; });
+	menuModel.setMenuButtonAction(3, 0, [this]() { boardModel.startGame(); currentScreen = GameScreen::GAME; });
 	menuModel.setMenuButtonAction(3, 1, [this]() { currentScreen = GameScreen::MAIN_MENU; });
 }

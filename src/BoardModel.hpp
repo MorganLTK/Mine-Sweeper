@@ -1,4 +1,6 @@
 #pragma once
+#include "Interfaces.hpp"
+
 struct Cell {
 	enum class State { NONE, UNSURE, FLAGGED };
 	State state;
@@ -8,7 +10,7 @@ struct Cell {
 	Cell(bool isHidden = true, bool isMine = false, State state = State::NONE) :  isMine{ isMine }, isHidden{ isHidden }, state { state } {}
 };
 
-class BoardModel {
+class BoardModel : public GameModel {
 public:
 	static constexpr int BOARD_WIDTH = 15;
 	static constexpr int BOARD_HEIGHT = 9;
@@ -21,7 +23,7 @@ public:
 	enum class GameState { PLAYING, WON, LOST };
 
 	GameState gameState = GameState::PLAYING;
-
+	void update() override;
 	void initializeBoard();
 
 	void generateRandomMines();
@@ -44,9 +46,11 @@ public:
 
 	void setCellState(int x, int y, Cell::State state);
 
-	int nearbyMinesCount(int x, int y) const;
+	void setCellHidden(int x, int y, bool isHidden);
 
-	Cell getCellAt(int x, int y) const;
+	int nearbyMinesCount(int x, int y);
+
+	Cell getCellAt(int x, int y);
 
 private:
 	

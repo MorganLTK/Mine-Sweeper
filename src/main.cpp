@@ -10,16 +10,20 @@ by Jeffery Myers is marked with CC0 1.0. To view a copy of this license, visit h
 #include "raylib.h"
 #include "BoardModel.hpp"
 #include "DefaultView.hpp"
-#include "RaylibController.hpp"
+#include "BoardController.hpp"
 #include "resource_dir.h"	// utility header for SearchAndSetResourceDir
-
+#include "Interfaces.hpp"
+#include "GameManager.hpp"
 
 
 int run() {
-    BoardModel model;
-    RaylibController controller;
-    model.startGame();
+    BoardModel* model = new BoardModel();
+    
+    BoardController controller;
+    model->startGame();
 
+	GameManager gameManager;
+	gameManager.initialize();
     InitWindow(DefaultView::windowW(), DefaultView::windowH(), "Mine Sweeper");
     SetTargetFPS(60);
 
@@ -28,10 +32,10 @@ int run() {
         DefaultView view;
 
         while (!WindowShouldClose()) {
-            controller.handleInput(model);
+            gameManager.update();
 
             BeginDrawing();
-            view.draw(model);
+            gameManager.draw();
             EndDrawing();
         }
     } // Destroy the view (and unload its textures) before closing the window.

@@ -1,11 +1,12 @@
 #pragma once
+#include "Interfaces.hpp"	
 #include <optional>
 #include "raylib.h"
 #include <functional>
 #include <array>
 
 
-class MenuButton {
+class MenuButton{
 public:
 	MenuButton(int x, int y, int width, int height, const char* text) : x(x), y(y), width(width), height(height), text(text) {}
 	void draw() const;
@@ -24,24 +25,23 @@ private:
 	std::function<void()> action;
 };
 
-class MenuModel {
+class MenuModel : public GameModel {
 public:
 	
-	void drawMainMenu();
+	void update() override;
 
-	void drawDifficultySelectMenu();
+	void updateMainMenu(const MenuModel& model);
 
-	void drawPauseMenu();
+	void updateDifficultySelectMenu(const MenuModel& model);
 
-	void drawGameOverMenu();
+	void updatePauseMenu(const MenuModel& model);
 
-	void updateMainMenu();
+	void updateGameOverMenu(const MenuModel& model);
 
-	void updateDifficultySelectMenu();
-
-	void updatePauseMenu();
-
-	void updateGameOverMenu();
+	MenuButton* getMainMenuButtons() { return mainMenuButtons; }
+	MenuButton* getDifficultyButtons() { return difficultyButtons; }
+	MenuButton* getPauseMenuButtons() { return pauseMenuButtons; }
+	MenuButton* getGameOverButtons() { return gameOverButtons; }
 
 	void setMenuButtonAction(int menuIndex, int buttonIndex, std::function<void()> action);
 

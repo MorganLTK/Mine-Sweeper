@@ -22,50 +22,8 @@ void MenuButton::checkForClick(){
 	}
 }
 
-//MenuModel implementation
-
-void MenuModel::drawMainMenu() {
-	//background
-	ClearBackground(BLACK);
-	//title
-	DrawText("MineSweeper", 200, 50, 40, RED);
-	//buttons
-	for (const auto& button : mainMenuButtons) {
-		button.draw();
-	}
-}
-
-void MenuModel::drawDifficultySelectMenu() {
-	//background
-	ClearBackground(BLACK);
-	//title
-	DrawText("Select Difficulty", 200, 50, 40, RED);
-	//buttons
-	for (const auto& button : difficultyButtons) {
-		button.draw();
-	}
-}
-
-void MenuModel::drawPauseMenu() {
-	//background
-	ClearBackground(BLACK);
-	//title
-	DrawText("Paused", 200, 50, 40, RED);
-	//buttons
-	for (const auto& button : pauseMenuButtons) {
-		button.draw();
-	}
-}
-
-void MenuModel::drawGameOverMenu() {
-	//background
-	ClearBackground(BLACK);
-	//title
-	DrawText("Game Over", 200, 50, 40, RED);
-	//buttons
-	for (const auto& button : gameOverButtons) {
-		button.draw();
-	}
+void MenuModel::update() {
+	// Update logic for the menu model, if needed.
 }
 
 void MenuModel::setMenuButtonAction(int menuIndex, int buttonIndex, std::function<void()> action) {

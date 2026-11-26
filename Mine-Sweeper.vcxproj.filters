@@ -30,7 +30,7 @@
     <ClInclude Include="src\Interfaces.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\RaylibController.hpp">
+    <ClInclude Include="src\BoardController.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\GameManager.hpp">

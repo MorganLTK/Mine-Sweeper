@@ -1,13 +1,16 @@
 #include "BoardLayout.hpp"
 #include "DefaultView.hpp"
 
-void DefaultView::draw(const BoardModel& model) {
+void DefaultView::draw(GameModel& model) {
+	BoardModel* boardModel = dynamic_cast<BoardModel*>(&model);
+	if (!boardModel) return;
+
 	ClearBackground(BLACK);
     //board cells
     for (int i {0}; i < BoardModel::BOARD_WIDTH; i++) {
 		for (int j{ 0 }; j < BoardModel::BOARD_HEIGHT; j++) {
 						
-			Cell currentCell = model.getCellAt(i, j);
+			Cell currentCell = boardModel->getCellAt(i, j);
 			
 
 			Color cellFillColor{ BLANK };
@@ -33,7 +36,7 @@ void DefaultView::draw(const BoardModel& model) {
 				}
 
 				if (currentCell.isMine) {
-					if (model.debugMode || model.gameState == BoardModel::GameState::LOST) {
+					if (boardModel->debugMode || boardModel->gameState == BoardModel::GameState::LOST) {
 						cellFillColor = YELLOW;
 					}
 				}
@@ -55,20 +58,20 @@ void DefaultView::draw(const BoardModel& model) {
 			DrawRectangleLinesEx(BoardLayout::cellRect(i, j ), 2, cellLineColor);
 
 		
-			if(model.debugMode || !currentCell.isHidden && !currentCell.isMine){
-				if (model.nearbyMinesCount(i, j) > 0)
-				DrawText(TextFormat("%i", model.nearbyMinesCount(i, j)), BoardLayout::cellCenter(i, j).x, BoardLayout::cellCenter(i, j).y, 12, BLUE);
+			if(boardModel->debugMode || !currentCell.isHidden && !currentCell.isMine){
+				if (boardModel->nearbyMinesCount(i, j) > 0)
+				DrawText(TextFormat("%i", boardModel->nearbyMinesCount(i, j)), BoardLayout::cellCenter(i, j).x, BoardLayout::cellCenter(i, j).y, 12, BLUE);
 			}
 
-			if (model.gameState != BoardModel::GameState::PLAYING) {
+			if (boardModel->gameState != BoardModel::GameState::PLAYING) {
 				const int gameOverFontSize = 72;
 				Color gameOverColor{ BLANK };
-				if (model.gameState == BoardModel::GameState::LOST) {
+				if (boardModel->gameState == BoardModel::GameState::LOST) {
 					
 					gameOverColor = PURPLE;
 					DrawText("Game Lost", windowW() / 2 - MeasureText("Game Lost", gameOverFontSize) / 2, windowH() / 2 - gameOverFontSize / 2, 76, gameOverColor);
 				}
-				if (model.gameState == BoardModel::GameState::WON) {
+				if (boardModel->gameState == BoardModel::GameState::WON) {
 					
 					gameOverColor = LIME;
 					DrawText("Game Won!", windowW() / 2 - MeasureText("Game Won!", gameOverFontSize) / 2, windowH() / 2 - gameOverFontSize / 2, 76, gameOverColor);
