@@ -3,12 +3,18 @@
 #include "raylib.h"
 
 struct BoardLayout {
-    static constexpr float CELL_SIZE = 80.0f; // Width and height of each cell in pixels.
-    static constexpr float LEFT = 20.0f;     // Window x coord of the board's left edge.
-    static constexpr float TOP = 20.0f;      // Window y coord of the board's top edge.
+
+    static constexpr float WINDOW_WIDTH = 1920.0f;
+    static constexpr float WINDOW_HEIGHT = 1080.0f;
+
+    static constexpr float MARGIN_X = 20.0f;
+    static constexpr float MARGIN_Y = 20.0f;
+
 
     
-    static Rectangle board();
+    static float cellSize(int rows, int columns);
+
+    static Rectangle board(int rows, int columns);
 
  
     static Rectangle cellRect(int row, int column);

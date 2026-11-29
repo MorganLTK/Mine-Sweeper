@@ -57,9 +57,9 @@ void GameManager::setMenuButtonActions() {
 	menuModel.setMenuButtonAction(0, 1, [this]() { shouldExit = true; });
 
 	//Difficulty Select
-	menuModel.setMenuButtonAction(1, 0, [this]() { boardModel.startGame(); currentScreen = GameScreen::GAME; });
-	menuModel.setMenuButtonAction(1, 1, [this]() { currentScreen = GameScreen::MAIN_MENU; });
-	menuModel.setMenuButtonAction(1, 2, [this]() { currentScreen = GameScreen::MAIN_MENU; });
+	menuModel.setMenuButtonAction(1, 0, [this]() {boardModel.setDifficulty(BoardModel::Difficulty::EASY); boardModel.startGame(); currentScreen = GameScreen::GAME; });
+	menuModel.setMenuButtonAction(1, 1, [this]() {boardModel.setDifficulty(BoardModel::Difficulty::MEDIUM); boardModel.startGame(); currentScreen = GameScreen::GAME; });
+	menuModel.setMenuButtonAction(1, 2, [this]() {boardModel.setDifficulty(BoardModel::Difficulty::HARD); boardModel.startGame(); currentScreen = GameScreen::GAME; });
 	menuModel.setMenuButtonAction(1, 3, [this]() { currentScreen = GameScreen::MAIN_MENU; });
 	
 	//Pause Menu

@@ -7,8 +7,8 @@ void DefaultView::draw(GameModel& model) {
 
 	ClearBackground(BLACK);
     //board cells
-    for (int i {0}; i < BoardModel::BOARD_WIDTH; i++) {
-		for (int j{ 0 }; j < BoardModel::BOARD_HEIGHT; j++) {
+    for (int i {0}; i < BoardModel::boardWidth; i++) {
+		for (int j{ 0 }; j < BoardModel::boardHeight; j++) {
 						
 			Cell currentCell = boardModel->getCellAt(i, j);
 			
@@ -83,6 +83,6 @@ void DefaultView::draw(GameModel& model) {
     }
 }
 
-int DefaultView::windowW() { return BoardLayout::board().width + BoardLayout::CELL_SIZE/2; }
+int DefaultView::windowW() { return BoardLayout::WINDOW_WIDTH; }
 
-int DefaultView::windowH() { return BoardLayout::board().height + BoardLayout::CELL_SIZE/2; }
+int DefaultView::windowH() { return BoardLayout::WINDOW_HEIGHT; }

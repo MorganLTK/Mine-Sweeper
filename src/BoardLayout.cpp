@@ -2,46 +2,68 @@
 #include "BoardModel.hpp"
 #include <cassert>
 
-Rectangle BoardLayout::board() {
-    float width = BoardModel::BOARD_WIDTH * CELL_SIZE;
-	float height = BoardModel::BOARD_HEIGHT * CELL_SIZE; 
-    return { LEFT, TOP, width, height };
+Rectangle BoardLayout::board(int rows, int columns) {
+    float size = cellSize(rows, columns);
+
+    float width = columns * size;
+    float height = rows * size;
+
+    float x = (WINDOW_WIDTH - width) / 2;
+    float y = (WINDOW_HEIGHT - height) / 2;
+
+    return { x, y, width, height };
 }
+
+
+
+float BoardLayout::cellSize(int rows, int columns) {
+    float availableWidth = WINDOW_WIDTH - (MARGIN_X * 2);
+    float availableHeight = WINDOW_HEIGHT - (MARGIN_Y * 2);
+
+    float cellWidth = availableWidth / columns;
+    float cellHeight = availableHeight / rows;
+
+    return std::min(cellWidth, cellHeight);
+}
+
+
 
 Rectangle BoardLayout::cellRect(int row, int column) {
     // Assert that the point is within the board:
-    assert(row >= 0 && row < BoardModel::BOARD_WIDTH);
-    assert(column >= 0 && column < BoardModel::BOARD_HEIGHT);
+    assert(row >= 0 && row < BoardModel::boardHeight);
+    assert(column >= 0 && column < BoardModel::boardWidth);
 
-   
+    float size = cellSize(BoardModel::boardHeight, BoardModel::boardWidth);
+    Rectangle boardRect = board(BoardModel::boardHeight, BoardModel::boardWidth);
 
-    float x = LEFT + (row * CELL_SIZE);
-    float y = TOP + (column * CELL_SIZE);
+    float x = boardRect.x + (column * size);
+    float y = boardRect.y + (row * size);
 
-    return { x, y, CELL_SIZE, CELL_SIZE };
+    return { x, y, size, size };
 
 }
+
 
 Vector2 BoardLayout::cellCenter(int row, int column) {
 
-    assert(row >= 0 && row < BoardModel::BOARD_WIDTH);
-    assert(column >= 0 && column < BoardModel::BOARD_HEIGHT);
+    Rectangle rect = cellRect(row, column);
 
-    float x = LEFT + (row * CELL_SIZE) + CELL_SIZE/2;
-    float y = TOP + (column * CELL_SIZE) + CELL_SIZE / 2;
-
-    return { x, y };
+    return {rect.x + rect.width / 2,rect.y + rect.height / 2 };
 }
+
 
 std::optional<Vector2> BoardLayout::cellAt(Vector2 point) {
 
-    if (!CheckCollisionPointRec(point, board())) {
+    Rectangle boardRect = board( BoardModel::boardHeight, BoardModel::boardWidth);
+
+    if (!CheckCollisionPointRec(point, boardRect)) {
         return std::nullopt;
     }
 
-    int x = (point.x - LEFT) / CELL_SIZE;
-    int y = (point.y - TOP) / CELL_SIZE;
+    float size = cellSize(BoardModel::boardHeight, BoardModel::boardWidth);
 
-   
-    return Vector2{ (float)x, (float)y };
+    int column = static_cast<int>((point.x - boardRect.x) / size);
+    int row = static_cast<int>((point.y - boardRect.y) / size);
+
+    return Vector2{ (float)row, (float)column };
 }

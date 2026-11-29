@@ -3,12 +3,16 @@
 #include <random>
 #include <iterator>
 
+
+int BoardModel::boardWidth = 8;
+int BoardModel::boardHeight = 8;
+
 void BoardModel::update() {
 	//no need to update the model every frame, only when the user interacts with it
 }
 void BoardModel::initializeBoard() {
-	for (int x = 0; x < BoardModel::BOARD_WIDTH; x++) {
-		for (int y = 0; y < BoardModel::BOARD_HEIGHT; y++) {
+	for (int x = 0; x < boardWidth; x++) {
+		for (int y = 0; y < boardHeight; y++) {
 			board[x][y] = Cell(true, false, Cell::State::NONE);
 		}
 	}
@@ -18,8 +22,8 @@ void BoardModel::generateRandomMines() {
 	//vector of all cell positions
 	std::vector<std::pair<int, int>> positions;
 
-	for (int x = 0; x < BOARD_WIDTH; x++) {
-		for (int y = 0; y < BOARD_HEIGHT; y++) {
+	for (int x = 0; x < boardWidth; x++) {
+		for (int y = 0; y < boardHeight; y++) {
 			positions.push_back({ x, y });
 		}
 	}
@@ -33,20 +37,23 @@ void BoardModel::generateRandomMines() {
 
 
 	//getting random elements in the cell array and adding them to the vector
-	std::sample(positions.begin(),positions.end(),std::back_inserter(minePositions),TOTAL_MINES,ran);
+	std::sample(positions.begin(),positions.end(),std::back_inserter(minePositions),totalMines,ran);
 
 	//looping through selected positions and setting them to mines
 	for (const auto& position : minePositions) {
 		board[position.first][position.second].isMine = true;
 	}
 
-	gameState = GameState::PLAYING;
+	
 };
 
 void BoardModel::startGame() {
 	initializeBoard();
 	generateRandomMines();
+
+	gameState = GameState::PLAYING;
 }
+
 
 
 int BoardModel::nearbyMinesCount(int x, int y){
@@ -92,6 +99,31 @@ void BoardModel::revealCellAt(int x, int y){
 	checkForWinCondition();
 };
 
+void BoardModel::setDifficulty(Difficulty difficulty) {
+	this->difficulty = difficulty;
+
+	switch (difficulty)
+	{
+	case BoardModel::Difficulty::EASY:
+		boardWidth = 8;
+		boardHeight = 8;
+		totalMines = 10;
+		break;
+	case BoardModel::Difficulty::MEDIUM:
+		boardWidth = 12;
+		boardHeight = 12;
+		totalMines = 15;
+		break;
+	case BoardModel::Difficulty::HARD:
+		boardWidth = 16;
+		boardHeight = 16;
+		totalMines = 20;
+		break;
+	default:
+		break;
+	}
+}
+
 void BoardModel::setCellHidden(int x, int y, bool isHidden) {
 	board[x][y].isHidden = isHidden;
 };
@@ -113,8 +145,8 @@ void BoardModel::checkForWinCondition() {
 };
 
 void BoardModel::markAllWrongFlags() {
-	for (int i = 0; i < BOARD_WIDTH; i++) {
-		for (int j = 0; j < BOARD_HEIGHT; j++) {
+	for (int i = 0; i < boardWidth; i++) {
+		for (int j = 0; j < boardHeight; j++) {
 			if (board[i][j].state == Cell::State::FLAGGED && !board[i][j].isMine) {
 				board[i][j].state = Cell::State::UNSURE;
 			}
@@ -123,8 +155,8 @@ void BoardModel::markAllWrongFlags() {
 };
 
 bool BoardModel::isWinConditionMet() const {
-	for (int i = 0; i < BOARD_WIDTH; i++) {
-		for (int j = 0; j < BOARD_HEIGHT; j++) {
+	for (int i = 0; i < boardWidth; i++) {
+		for (int j = 0; j < boardHeight; j++) {
 			if (board[i][j].isHidden && !board[i][j].isMine) {
 				return false;
 			}
@@ -134,8 +166,8 @@ bool BoardModel::isWinConditionMet() const {
 }
 
 void BoardModel::flagAllMines() {
-	for (int i = 0; i < BOARD_WIDTH; i++) {
-		for (int j = 0; j < BOARD_HEIGHT; j++) {
+	for (int i = 0; i < boardWidth; i++) {
+		for (int j = 0; j < boardHeight; j++) {
 			if (board[i][j].isMine) {
 				board[i][j].state = Cell::State::FLAGGED;
 			}
@@ -152,5 +184,5 @@ Cell BoardModel::getCellAt(int x, int y){
 };
 
 bool BoardModel::isPointValid(int x, int y) const {
-	return x >= 0 && x < BoardModel::BOARD_WIDTH && y >= 0 && y < BoardModel::BOARD_HEIGHT;
+	return x >= 0 && x < BoardModel::boardWidth && y >= 0 && y < BoardModel::boardHeight;
 };
