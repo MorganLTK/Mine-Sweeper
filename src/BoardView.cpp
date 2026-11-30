@@ -7,8 +7,8 @@ void DefaultView::draw(GameModel& model) {
 
 	ClearBackground(BLACK);
     //board cells
-    for (int i {0}; i < BoardModel::boardWidth; i++) {
-		for (int j{ 0 }; j < BoardModel::boardHeight; j++) {
+    for (int i {0}; i < BoardModel::boardHeight; i++) {
+		for (int j{ 0 }; j < BoardModel::boardWidth; j++) {
 						
 			Cell currentCell = boardModel->getCellAt(i, j);
 			

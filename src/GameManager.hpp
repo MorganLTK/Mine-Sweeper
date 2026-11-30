@@ -26,7 +26,7 @@ public:
 
     GameScreen getCurrentScreen() { return currentScreen; }
     bool getShouldExit() { return shouldExit; }
-
+    bool isGameOver() { return boardModel.gameState == BoardModel::GameState::LOST || boardModel.gameState == BoardModel::GameState::WON; };
 
 private:
 

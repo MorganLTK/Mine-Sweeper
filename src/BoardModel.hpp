@@ -12,17 +12,17 @@ struct Cell {
 
 class BoardModel : public GameModel {
 public:
-	static int boardWidth;
 	static int boardHeight;
-	static const int MAX_BOARD_WIDTH = 16;
-	static const int MAX_BOARD_HEIGHT = 16;
+	static int boardWidth;
+	static const int MAX_BOARD_WIDTH = 32;
+	static const int MAX_BOARD_HEIGHT = 32;
 	static const int BOARD_SIZE = MAX_BOARD_WIDTH * MAX_BOARD_HEIGHT;
 
-	int totalMines = 20;
+	int totalMines;
 
 	bool debugMode = false;
 
-	enum class GameState { PLAYING, WON, LOST };
+	enum class GameState { PLAYING, WON, LOST, PAUSED };
 
 	enum class Difficulty {EASY, MEDIUM, HARD};
 	Difficulty difficulty;
@@ -60,7 +60,7 @@ public:
 
 private:
 	
-	Cell board[MAX_BOARD_WIDTH][MAX_BOARD_HEIGHT];
+	static Cell board[MAX_BOARD_WIDTH][MAX_BOARD_HEIGHT];
 
 	bool isPointValid(int x, int y) const;
 

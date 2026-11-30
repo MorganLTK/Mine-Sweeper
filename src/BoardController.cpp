@@ -7,8 +7,8 @@ void BoardController::handleInput(GameModel& model) {
     BoardModel* boardModel = dynamic_cast<BoardModel*>(&model);
     if (!boardModel) return;
     //keyboard input
-    if (IsKeyPressed(KEY_R)) {
-        boardModel->startGame();
+    if (IsKeyPressed(KEY_E)) {
+		boardModel->gameState = BoardModel::GameState::PAUSED;
     }
 
     if (IsKeyPressed(KEY_ONE)) {

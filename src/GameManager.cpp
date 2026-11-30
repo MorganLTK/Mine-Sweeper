@@ -13,6 +13,12 @@ void GameManager::update() {
 		break;
 	case GameScreen::GAME:
 		boardController.handleInput(boardModel);
+		if (isGameOver()) {
+			currentScreen = GameScreen::GAME_OVER;
+		}
+		else if (boardModel.gameState == BoardModel::GameState::PAUSED) {
+			currentScreen = GameScreen::PAUSE_MENU;
+		}
 		break;
 	case GameScreen::PAUSE_MENU:
 		menuModel.update();
@@ -37,9 +43,11 @@ void GameManager::draw() {
 		boardView.draw(boardModel);
 		break;
 	case GameScreen::PAUSE_MENU:
+		boardView.draw(boardModel);
 		menuView.drawPauseMenu(menuModel);
 		break;
 	case GameScreen::GAME_OVER:
+		boardView.draw(boardModel);
 		menuView.drawGameOverMenu(menuModel);
 		break;
 	}
@@ -57,13 +65,13 @@ void GameManager::setMenuButtonActions() {
 	menuModel.setMenuButtonAction(0, 1, [this]() { shouldExit = true; });
 
 	//Difficulty Select
-	menuModel.setMenuButtonAction(1, 0, [this]() {boardModel.setDifficulty(BoardModel::Difficulty::EASY); boardModel.startGame(); currentScreen = GameScreen::GAME; });
-	menuModel.setMenuButtonAction(1, 1, [this]() {boardModel.setDifficulty(BoardModel::Difficulty::MEDIUM); boardModel.startGame(); currentScreen = GameScreen::GAME; });
-	menuModel.setMenuButtonAction(1, 2, [this]() {boardModel.setDifficulty(BoardModel::Difficulty::HARD); boardModel.startGame(); currentScreen = GameScreen::GAME; });
+	menuModel.setMenuButtonAction(1, 0, [this]() { boardModel.setDifficulty(BoardModel::Difficulty::EASY); boardModel.startGame(); currentScreen = GameScreen::GAME; });
+	menuModel.setMenuButtonAction(1, 1, [this]() { boardModel.setDifficulty(BoardModel::Difficulty::MEDIUM); boardModel.startGame(); currentScreen = GameScreen::GAME; });
+	menuModel.setMenuButtonAction(1, 2, [this]() { boardModel.setDifficulty(BoardModel::Difficulty::HARD); boardModel.startGame(); currentScreen = GameScreen::GAME; });
 	menuModel.setMenuButtonAction(1, 3, [this]() { currentScreen = GameScreen::MAIN_MENU; });
 	
 	//Pause Menu
-	menuModel.setMenuButtonAction(2, 0, [this]() { currentScreen = GameScreen::GAME; });
+	menuModel.setMenuButtonAction(2, 0, [this]() { currentScreen = GameScreen::GAME; boardModel.gameState = BoardModel::GameState::PLAYING; });
 	menuModel.setMenuButtonAction(2, 1, [this]() { currentScreen = GameScreen::MAIN_MENU; });
 
 	//Game End
