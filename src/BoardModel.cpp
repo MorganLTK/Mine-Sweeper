@@ -50,7 +50,8 @@ void BoardModel::generateRandomMines() {
 
 void BoardModel::startGame() {
 	initializeBoard();
-	generateRandomMines();
+	isFirstClick = true;
+	//generateRandomMines();
 
 	gameState = GameState::PLAYING;
 }
@@ -73,7 +74,22 @@ int BoardModel::nearbyMinesCount(int x, int y){
 	return count;
 };
 
+void BoardModel::onFirstClick(int x, int y){
+	do {
+		initializeBoard();
+		generateRandomMines();
+	} while (board[x][y].isMine);
+
+	isFirstClick = false;
+	
+};
+
 void BoardModel::revealCellAt(int x, int y){
+	if (isFirstClick) {
+		onFirstClick(x, y);
+	}
+
+	
 	board[x][y].isHidden = false;
 	if (board[x][y].isMine) {
 		onGameLost();
@@ -99,6 +115,8 @@ void BoardModel::revealCellAt(int x, int y){
 
 	checkForWinCondition();
 };
+
+
 
 void BoardModel::setDifficulty(Difficulty difficulty) {
 	this->difficulty = difficulty;

@@ -7,7 +7,7 @@ struct BoardLayout {
     static constexpr float WINDOW_WIDTH = 1920.0f;
     static constexpr float WINDOW_HEIGHT = 1080.0f;
 
-    static constexpr float MARGIN_X = 20.0f;
+    static constexpr float MARGIN_X = 300.0f;
     static constexpr float MARGIN_Y = 20.0f;
 
 

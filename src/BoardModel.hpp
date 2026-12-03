@@ -64,4 +64,8 @@ private:
 
 	bool isPointValid(int x, int y) const;
 
+	void onFirstClick(int x, int y);
+
+	bool isFirstClick;
+
 };
