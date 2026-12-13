@@ -4,12 +4,16 @@
 #include "raylib.h"
 #include <functional>
 #include <array>
-
+#include "BoardLayout.hpp"
 
 class MenuButton{
 public:
-	MenuButton(int x, int y, int width, int height, const char* text) : x(x), y(y), width(width), height(height), text(text) {}
-	void draw() const;
+	MenuButton() = default;
+	MenuButton(int x, int y, const char* text, Font font) : x(x), y(y), text(text), font(font) {
+		this->width = MeasureTextEx(font, text, 20, 1).x + 50; 
+		this->height = 50;
+	}
+	void draw(Font font, bool hovered, bool selected) const;
 	bool isMouseOver(Vector2 mousePos) const;
 	void checkForClick();
 	void onClicked() const;
@@ -18,11 +22,15 @@ public:
 
 private:
 	bool isPressed{ false };
-	int x;
-	int y;
-	int width;
-	int height;
-	const char* text;
+	int x{};
+	int y{};
+	Font font{};
+	const char* text = "";
+	int width{};
+	int height{};
+	Color outlineColor = { 197, 0, 60, 255 };
+	Color textColor = { 243, 230, 0, 255 };
+	Color backgroundColor = { 136,4,37, 255 };
 	std::function<void()> action;
 };
 
@@ -46,29 +54,21 @@ public:
 
 	void setMenuButtonAction(int menuIndex, int buttonIndex, std::function<void()> action);
 
+	void loadCustomFont();
+
+	void unloadCustomFont();
+
+	Font getCustomFont() { return customFont; }
+
+	void initializeButtons();
+
 private:
-	
 
-	MenuButton mainMenuButtons[2]{
-		MenuButton{ 200, 150, 200, 50, "Start Game" },
-		MenuButton{ 200, 250, 200, 50, "Exit" }
-	};
+	Font customFont;
 
-	MenuButton difficultyButtons[4]{
-		MenuButton{ 200, 150, 200, 50, "Easy" },
-		MenuButton{ 200, 250, 200, 50, "Medium" },
-		MenuButton{ 200, 350, 200, 50, "Hard" },
-		MenuButton{ 200, 450, 200, 50, "Back" }
-	};	
-
-	MenuButton pauseMenuButtons[2]{
-		MenuButton{ 200, 150, 200, 50, "Resume" },
-		MenuButton{ 200, 250, 200, 50, "Exit to Main Menu" }
-	};
-
-	MenuButton gameOverButtons[2]{
-		MenuButton{ 200, 150, 200, 50, "Restart" },
-		MenuButton{ 200, 250, 200, 50, "Exit to Main Menu" }
-	};
+	MenuButton mainMenuButtons[2];
+	MenuButton difficultyButtons[4];	
+	MenuButton pauseMenuButtons[2];	
+	MenuButton gameOverButtons[2];
 	
 };

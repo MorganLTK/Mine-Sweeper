@@ -18,6 +18,7 @@ enum class GameScreen {
 
 class GameManager {
 public:
+    GameManager() = default;
     
     void initialize();
     void update();

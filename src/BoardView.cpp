@@ -17,17 +17,17 @@ void DefaultView::draw(GameModel& model) {
 			Color cellLineColor{ BLANK };
 
 			if (currentCell.isHidden) {
-				cellFillColor = RED ;
+				cellFillColor = cellColor;
 
 				
 				switch (currentCell.state)
 				{
 				case Cell::State::FLAGGED:
-					cellLineColor = YELLOW;
+					cellLineColor = flagColor;
 					break;
 
 				case Cell::State::UNSURE:
-					cellLineColor = BLUE;
+					cellLineColor = unsureColor;
 					break;
 
 				case Cell::State::NONE:
@@ -37,7 +37,7 @@ void DefaultView::draw(GameModel& model) {
 
 				if (currentCell.isMine) {
 					if (boardModel->debugMode || boardModel->gameState == BoardModel::GameState::LOST) {
-						cellFillColor = YELLOW;
+						cellFillColor = flagColor;
 					}
 				}
 				
@@ -47,7 +47,7 @@ void DefaultView::draw(GameModel& model) {
 				cellFillColor = BLANK;
 
 				if (currentCell.isMine) {
-					cellFillColor = YELLOW;
+					cellFillColor = flagColor;
 				}
 				
 			}
@@ -60,25 +60,8 @@ void DefaultView::draw(GameModel& model) {
 		
 			if(boardModel->debugMode || !currentCell.isHidden && !currentCell.isMine){
 				if (boardModel->nearbyMinesCount(i, j) > 0)
-				DrawText(TextFormat("%i", boardModel->nearbyMinesCount(i, j)), BoardLayout::cellCenter(i, j).x, BoardLayout::cellCenter(i, j).y, 12, BLUE);
-			}
-
-			if (boardModel->gameState != BoardModel::GameState::PLAYING) {
-				const int gameOverFontSize = 72;
-				Color gameOverColor{ BLANK };
-				if (boardModel->gameState == BoardModel::GameState::LOST) {
-					
-					gameOverColor = PURPLE;
-					DrawText("Game Lost", windowW() / 2 - MeasureText("Game Lost", gameOverFontSize) / 2, windowH() / 2 - gameOverFontSize / 2, 76, gameOverColor);
-				}
-				if (boardModel->gameState == BoardModel::GameState::WON) {
-					
-					gameOverColor = LIME;
-					DrawText("Game Won!", windowW() / 2 - MeasureText("Game Won!", gameOverFontSize) / 2, windowH() / 2 - gameOverFontSize / 2, 76, gameOverColor);
-				}
-				
-			}
-			
+				DrawText(TextFormat("%i", boardModel->nearbyMinesCount(i, j)), BoardLayout::cellCenter(i, j).x, BoardLayout::cellCenter(i, j).y, 12, numberColor);
+			}	
 		}            
     }
 }

@@ -328,6 +328,7 @@
     <ClCompile Include="src\MenuView.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="resources\crt.fs" />
     <None Include="src\icon.ico" />
   </ItemGroup>
   <ItemGroup>
@@ -337,6 +338,9 @@
     <ProjectReference Include="raylib.vcxproj">
       <Project>{8898EA18-743A-15EF-5DF5-284349369C3F}</Project>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Font Include="resources\CyberFont.ttf" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

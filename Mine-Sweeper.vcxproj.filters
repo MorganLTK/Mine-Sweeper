@@ -13,6 +13,9 @@
     <Filter Include="Windows Resource Files">
       <UniqueIdentifier>{6B659E97-575F-C7E9-40CC-5DFA2C652D56}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Graphics">
+      <UniqueIdentifier>{1e8dcbaf-ec10-4eff-9ba0-936e392e04d3}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\resource_dir.h">
@@ -79,10 +82,18 @@
     <None Include="src\icon.ico">
       <Filter>Windows Resource Files</Filter>
     </None>
+    <None Include="resources\crt.fs">
+      <Filter>Game Resource Files</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="src\application.rc">
       <Filter>Windows Resource Files</Filter>
     </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Font Include="resources\CyberFont.ttf">
+      <Filter>Game Resource Files</Filter>
+    </Font>
   </ItemGroup>
 </Project>

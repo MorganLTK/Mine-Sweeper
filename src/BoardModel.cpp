@@ -103,11 +103,12 @@ void BoardModel::revealCellAt(int x, int y){
 				int jy = y + j;
 
 				// Skip the current cell, flagged cells, and already revealed cells
+				if (!isPointValid(ix, jy)) continue;
 				if (i == 0 && j == 0 || !board[ix][jy].isHidden || board[ix][jy].state == Cell::State::FLAGGED)   continue;
 
 				
 
-				if (isPointValid(ix, jy)) revealCellAt(ix, jy);
+				revealCellAt(ix, jy);
 				
 			}
 		}

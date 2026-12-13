@@ -9,9 +9,6 @@ public:
 
 	void handleInput(GameModel& model) override;
 
-
-	//void handleButtonClicks(MenuModel* menuModel, GameManager* gameManager);
-
 private:
 	
 	GameManager* gameManager;

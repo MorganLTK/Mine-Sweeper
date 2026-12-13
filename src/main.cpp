@@ -14,14 +14,22 @@ by Jeffery Myers is marked with CC0 1.0. To view a copy of this license, visit h
 #include "resource_dir.h"	// utility header for SearchAndSetResourceDir
 #include "Interfaces.hpp"
 #include "GameManager.hpp"
+#include "BoardLayout.hpp"
 
 
 int run() {
 	
 	
-    GameManager gameManager;
-	gameManager.initialize();
+    
     InitWindow(DefaultView::windowW(), DefaultView::windowH(), "Mine Sweeper");
+    GameManager gameManager;
+    gameManager.initialize();
+
+    RenderTexture2D target = LoadRenderTexture(DefaultView::windowW(), DefaultView::windowH());
+    Shader crtShader = LoadShader(0, "resources/crt.fs");
+    
+    
+   
     SetTargetFPS(60);
 
     {   // Open a scope to control the lifetime of our DefaultView. 
@@ -29,10 +37,21 @@ int run() {
         DefaultView view;
 
         while (!WindowShouldClose() && !gameManager.getShouldExit()) {
+
+
             gameManager.update();
 
+                BeginTextureMode(target);
+                    gameManager.draw();
+                    EndTextureMode();
+
             BeginDrawing();
-            gameManager.draw();
+
+            BeginShaderMode(crtShader);
+            DrawTextureRec(target.texture, { 0,0, (float)DefaultView::windowW(),(float)-DefaultView::windowH() }, { 0,0 }, WHITE);
+
+            EndShaderMode();
+            
             EndDrawing();
         }
     } // Destroy the view (and unload its textures) before closing the window.

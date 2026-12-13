@@ -1,5 +1,6 @@
 #include "GameManager.hpp"
 
+
 void GameManager::update() {
 	
 	switch (currentScreen) {
@@ -43,7 +44,7 @@ void GameManager::draw() {
 		boardView.draw(boardModel);
 		break;
 	case GameScreen::PAUSE_MENU:
-		boardView.draw(boardModel);
+		//boardView.draw(boardModel);
 		menuView.drawPauseMenu(menuModel);
 		break;
 	case GameScreen::GAME_OVER:
@@ -54,6 +55,9 @@ void GameManager::draw() {
 }
 
 void GameManager::initialize() {
+	menuView.loadCustomFont();
+	menuModel.loadCustomFont();
+	menuModel.initializeButtons();
 	currentScreen = GameScreen::MAIN_MENU;
 	boardModel.startGame();
 	setMenuButtonActions();
@@ -65,7 +69,7 @@ void GameManager::setMenuButtonActions() {
 	menuModel.setMenuButtonAction(0, 1, [this]() { shouldExit = true; });
 
 	//Difficulty Select
-	menuModel.setMenuButtonAction(1, 0, [this]() { boardModel.setDifficulty(BoardModel::Difficulty::EASY); boardModel.startGame(); currentScreen = GameScreen::GAME; });
+	menuModel.setMenuButtonAction(1, 0, [this]() {  boardModel.setDifficulty(BoardModel::Difficulty::EASY); boardModel.startGame(); currentScreen = GameScreen::GAME; });
 	menuModel.setMenuButtonAction(1, 1, [this]() { boardModel.setDifficulty(BoardModel::Difficulty::MEDIUM); boardModel.startGame(); currentScreen = GameScreen::GAME; });
 	menuModel.setMenuButtonAction(1, 2, [this]() { boardModel.setDifficulty(BoardModel::Difficulty::HARD); boardModel.startGame(); currentScreen = GameScreen::GAME; });
 	menuModel.setMenuButtonAction(1, 3, [this]() { currentScreen = GameScreen::MAIN_MENU; });
