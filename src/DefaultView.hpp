@@ -16,7 +16,9 @@ public:
     //Window height in pixels, available before view construction.
     static int windowH();
 
+    void setFont(Font font) { customFont = font; }
 private:
+    Font customFont{};
     Color cellColor = { 197, 0, 60, 255 };
     Color flagColor = { 243, 230, 0, 255 };
     Color unsureColor = { 85, 234, 212, 255 };

@@ -7,6 +7,7 @@
 #include "MenuView.hpp"
 #include "MenuController.hpp"
 #include "Interfaces.hpp"
+#include "AudioManager.hpp"
 
 enum class GameScreen {
     MAIN_MENU,
@@ -24,6 +25,7 @@ public:
     void update();
     void draw();
 	void setMenuButtonActions();
+    void shutdown() { audio.unload(); }
 
     GameScreen getCurrentScreen() { return currentScreen; }
     bool getShouldExit() { return shouldExit; }
@@ -32,7 +34,7 @@ public:
 private:
 
     bool shouldExit = false;
-
+    AudioManager audio;
     MenuController menuController{this};
     GameScreen currentScreen;
     BoardModel boardModel;

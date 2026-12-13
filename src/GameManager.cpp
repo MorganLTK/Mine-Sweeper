@@ -2,7 +2,7 @@
 
 
 void GameManager::update() {
-	
+	audio.update();
 	switch (currentScreen) {
 	case GameScreen::MAIN_MENU:
 		menuModel.update();
@@ -12,8 +12,28 @@ void GameManager::update() {
 		menuModel.update();
 		menuController.handleInput(menuModel);
 		break;
-	case GameScreen::GAME:
+	case GameScreen::GAME: {
+
+
+		int hiddenBefore = boardModel.hiddenCount();
+		int minesBefore = boardModel.minesRemaining();   // changes when flags change
+
 		boardController.handleInput(boardModel);
+		boardModel.update();
+
+		if (boardModel.gameState == BoardModel::GameState::LOST) {
+			audio.playExplosion();
+		}
+		else if (boardModel.gameState == BoardModel::GameState::WON) {
+			audio.playWin();
+		}
+		else if (boardModel.hiddenCount() < hiddenBefore) {
+			audio.playReveal(); //plays when mine is revealed but only once per update
+		}
+		else if (boardModel.minesRemaining() != minesBefore) {
+			audio.playFlag();
+		}
+
 		if (isGameOver()) {
 			currentScreen = GameScreen::GAME_OVER;
 		}
@@ -21,6 +41,7 @@ void GameManager::update() {
 			currentScreen = GameScreen::PAUSE_MENU;
 		}
 		break;
+	}
 	case GameScreen::PAUSE_MENU:
 		menuModel.update();
 		menuController.handleInput(menuModel);
@@ -50,12 +71,18 @@ void GameManager::draw() {
 	case GameScreen::GAME_OVER:
 		boardView.draw(boardModel);
 		menuView.drawGameOverMenu(menuModel);
+		
+		DrawTextEx(menuView.getCustomFont(), TextFormat("Time: %i s", (int)boardModel.elapsedTime), { 800, 250 }, 40, 1, WHITE);
+		DrawTextEx(menuView.getCustomFont(), TextFormat("Left clicks: %i", boardModel.leftClicks), { 800, 310 }, 40, 1, WHITE);
+		DrawTextEx(menuView.getCustomFont(), TextFormat("Right clicks: %i", boardModel.rightClicks), { 800, 370 }, 40, 1, WHITE);
 		break;
 	}
 }
 
 void GameManager::initialize() {
+	audio.load();
 	menuView.loadCustomFont();
+	boardView.setFont(menuView.getCustomFont());
 	menuModel.loadCustomFont();
 	menuModel.initializeButtons();
 	currentScreen = GameScreen::MAIN_MENU;

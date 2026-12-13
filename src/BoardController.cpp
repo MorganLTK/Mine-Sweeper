@@ -30,6 +30,7 @@ void BoardController::handleInput(GameModel& model) {
                 boardModel->revealCellAt((int)cell.value().x, (int)cell.value().y);
             }
 
+            boardModel->leftClicks++;
         }
     }
 
@@ -50,7 +51,7 @@ void BoardController::handleInput(GameModel& model) {
                 boardModel->setCellState((int)cell.value().x, (int)cell.value().y, Cell::State::FLAGGED);
             }
             
-          
+            boardModel->rightClicks++;
         }
     }
 

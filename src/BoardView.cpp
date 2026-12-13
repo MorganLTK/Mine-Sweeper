@@ -64,6 +64,10 @@ void DefaultView::draw(GameModel& model) {
 			}	
 		}            
     }
+
+	DrawTextEx(customFont, TextFormat("Mines: %i", boardModel->minesRemaining()), { 40, 40 }, 40, 1, numberColor);
+
+	DrawTextEx(customFont, TextFormat("Time: %i", (int)boardModel->elapsedTime), { 40, 100 }, 40, 1, numberColor);
 }
 
 int DefaultView::windowW() { return BoardLayout::WINDOW_WIDTH; }

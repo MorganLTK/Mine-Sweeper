@@ -301,6 +301,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="src\AudioManager.hpp" />
     <ClInclude Include="src\BoardLayout.hpp" />
     <ClInclude Include="src\BoardModel.hpp" />
     <ClInclude Include="src\DefaultView.hpp" />
@@ -317,6 +318,7 @@
     <ClInclude Include="src\resource_dir.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\AudioManager.cpp" />
     <ClCompile Include="src\BoardLayout.cpp" />
     <ClCompile Include="src\BoardModel.cpp" />
     <ClCompile Include="src\BoardView.cpp" />

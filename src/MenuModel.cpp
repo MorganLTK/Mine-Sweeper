@@ -65,19 +65,19 @@ void MenuModel::update() {
 	}
 }
 void MenuModel::initializeButtons() {
-	mainMenuButtons[0] = MenuButton{ (int)BoardLayout::WINDOW_WIDTH / 4 - 200, 150, "Start Game", customFont };
-	mainMenuButtons[1] = MenuButton{ (int)BoardLayout::WINDOW_WIDTH / 4 - 200, 250, "Exit", customFont };
+	mainMenuButtons[0] = MenuButton{ 100, 250, "Start Game", customFont };
+	mainMenuButtons[1] = MenuButton{ 100, 325, "Exit", customFont };
 	
-	difficultyButtons[0] = MenuButton{ (int)BoardLayout::WINDOW_WIDTH / 4 - 200, 150, "Easy", customFont };
-	difficultyButtons[1] = MenuButton{ (int)BoardLayout::WINDOW_WIDTH / 4 - 200, 250, "Medium", customFont };
-	difficultyButtons[2] = MenuButton{ (int)BoardLayout::WINDOW_WIDTH / 4 - 200, 350, "Hard", customFont };
-	difficultyButtons[3] = MenuButton{ (int)BoardLayout::WINDOW_WIDTH / 4 - 200, 450, "Back", customFont };
+	difficultyButtons[0] = MenuButton{ 100, 250, "Easy", customFont };
+	difficultyButtons[1] = MenuButton{ 100, 325, "Medium", customFont };
+	difficultyButtons[2] = MenuButton{ 100, 400, "Hard", customFont };
+	difficultyButtons[3] = MenuButton{ 100, 475, "Back", customFont };
 	
-	pauseMenuButtons[0] = MenuButton{ (int)BoardLayout::WINDOW_WIDTH / 4 - 200, 150, "Resume", customFont };
-	pauseMenuButtons[1] = MenuButton{ (int)BoardLayout::WINDOW_WIDTH / 4 - 200, 250, "Exit to Main Menu", customFont };
+	pauseMenuButtons[0] = MenuButton{ 100, 250, "Resume", customFont };
+	pauseMenuButtons[1] = MenuButton{ 100, 325, "Exit to Main Menu", customFont };
 		
-	gameOverButtons[0] = MenuButton{ (int)BoardLayout::WINDOW_WIDTH / 4 - 200, 150, "Restart", customFont };
-	gameOverButtons[1] = MenuButton{ (int)BoardLayout::WINDOW_WIDTH / 4 - 200, 250, "Exit to Main Menu", customFont };
+	gameOverButtons[0] = MenuButton{ (int)BoardLayout::WINDOW_WIDTH / 2 - 200, 450, "Restart", customFont };
+	gameOverButtons[1] = MenuButton{ (int)BoardLayout::WINDOW_WIDTH / 2 - 200, 530, "Exit to Main Menu", customFont };
 		
 }
 

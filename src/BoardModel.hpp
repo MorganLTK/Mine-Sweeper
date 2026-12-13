@@ -18,6 +18,11 @@ public:
 	static const int MAX_BOARD_HEIGHT = 32;
 	static const int BOARD_SIZE = MAX_BOARD_WIDTH * MAX_BOARD_HEIGHT;
 
+	int leftClicks = 0;
+	int rightClicks = 0;
+	float elapsedTime = 0.0f;
+
+	
 	int totalMines;
 
 	bool debugMode = false;
@@ -58,6 +63,10 @@ public:
 
 	void chordCellAt(int x, int y);
 
+	int minesRemaining() const;
+
+	int hiddenCount() const;
+
 	Cell getCellAt(int x, int y);
 
 private:
@@ -71,4 +80,5 @@ private:
 
 	bool isFirstClick;
 
+	
 };

@@ -1,4 +1,5 @@
 #include "BoardModel.hpp"
+#include "raylib.h"
 #include <vector>
 #include <random>
 #include <iterator>
@@ -8,7 +9,9 @@ int BoardModel::boardHeight = 8;
 int BoardModel::boardWidth = 8;
 Cell BoardModel::board[BoardModel::MAX_BOARD_WIDTH][BoardModel::MAX_BOARD_HEIGHT] = {};
 void BoardModel::update() {
-	//no need to update the model every frame, only when the user interacts with it
+	if (gameState == GameState::PLAYING && !isFirstClick) {
+		elapsedTime += GetFrameTime();   // stops on win, loss and pause
+	}
 }
 void BoardModel::initializeBoard() {
 	
@@ -50,8 +53,11 @@ void BoardModel::generateRandomMines() {
 
 void BoardModel::startGame() {
 	initializeBoard();
+	leftClicks = 0;
+	rightClicks = 0;
+	elapsedTime = 0.0f;
 	isFirstClick = true;
-	//generateRandomMines();
+	
 
 	gameState = GameState::PLAYING;
 }
@@ -76,12 +82,13 @@ int BoardModel::nearbyMinesCount(int x, int y){
 
 void BoardModel::onFirstClick(int x, int y){
 	do {
-		initializeBoard();
+		for (int i = 0; i < boardHeight; i++)
+			for (int j = 0; j < boardWidth; j++)
+				board[i][j].isMine = false;
 		generateRandomMines();
 	} while (board[x][y].isMine);
 
 	isFirstClick = false;
-	
 };
 
 void BoardModel::revealCellAt(int x, int y){
@@ -225,6 +232,24 @@ void BoardModel::flagAllMines() {
 		}
 	}
 };
+
+int BoardModel::minesRemaining() const {
+	int flags = 0;
+	for (int i = 0; i < boardHeight; i++) {
+		for (int j = 0; j < boardWidth; j++) {
+			if (board[i][j].state == Cell::State::FLAGGED) flags++;
+		}
+	}
+	return totalMines - flags;   
+}
+
+int BoardModel::hiddenCount() const {
+	int count = 0;
+	for (int i = 0; i < boardHeight; i++)
+		for (int j = 0; j < boardWidth; j++)
+			if (board[i][j].isHidden) count++;
+	return count;
+}
 
 void BoardModel::setCellState(int x, int y, Cell::State state) {
 	board[x][y].state = state;	

@@ -22,6 +22,7 @@ int run() {
 	
     
     InitWindow(DefaultView::windowW(), DefaultView::windowH(), "Mine Sweeper");
+    InitAudioDevice();
     GameManager gameManager;
     gameManager.initialize();
 
@@ -56,7 +57,8 @@ int run() {
         }
     } // Destroy the view (and unload its textures) before closing the window.
     // Clean and ready to close.
-
+    gameManager.shutdown();
+    CloseAudioDevice();
     CloseWindow();
     return 0;
 }
