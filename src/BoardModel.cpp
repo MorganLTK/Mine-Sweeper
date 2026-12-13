@@ -117,6 +117,37 @@ void BoardModel::revealCellAt(int x, int y){
 	checkForWinCondition();
 };
 
+int BoardModel::nearbyFlagsCount(int x, int y) const {
+	int count = 0;
+	for (int i = -1; i <= 1; i++) {
+		for (int j = -1; j <= 1; j++) {
+			if (i == 0 && j == 0) continue;
+			if (isPointValid(x + i, y + j) && board[x + i][y + j].state == Cell::State::FLAGGED) count++;
+		}
+	}
+	return count;
+}
+
+void BoardModel::chordCellAt(int x, int y) {
+	if (board[x][y].isHidden || board[x][y].isMine) return;
+
+	int number = nearbyMinesCount(x, y);
+	if (number == 0 || nearbyFlagsCount(x, y) != number) return;
+
+	for (int i = -1; i <= 1; i++) {
+		for (int j = -1; j <= 1; j++) {
+			int ix = x + i;
+			int jy = y + j;
+
+			if (!isPointValid(ix, jy)) continue;
+			if (!board[ix][jy].isHidden || board[ix][jy].state == Cell::State::FLAGGED) continue;
+
+			revealCellAt(ix, jy);
+
+			if (gameState == GameState::LOST) return;
+		}
+	}
+}
 
 
 void BoardModel::setDifficulty(Difficulty difficulty) {

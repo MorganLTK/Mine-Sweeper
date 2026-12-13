@@ -56,10 +56,13 @@ public:
 
 	int nearbyMinesCount(int x, int y);
 
+	void chordCellAt(int x, int y);
+
 	Cell getCellAt(int x, int y);
 
 private:
-	
+	int nearbyFlagsCount(int x, int y) const;
+
 	static Cell board[MAX_BOARD_WIDTH][MAX_BOARD_HEIGHT];
 
 	bool isPointValid(int x, int y) const;

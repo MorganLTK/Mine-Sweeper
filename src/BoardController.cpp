@@ -54,5 +54,14 @@ void BoardController::handleInput(GameModel& model) {
         }
     }
 
+    if (IsMouseButtonPressed(MOUSE_BUTTON_MIDDLE)) {
+
+        std::optional<Vector2> cell = BoardLayout::cellAt(GetMousePosition());
+
+        if (cell.has_value()) {
+            boardModel->chordCellAt((int)cell.value().x, (int)cell.value().y);
+        }
+    }
+
     
 }
