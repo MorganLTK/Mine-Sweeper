@@ -342,7 +342,9 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Font Include="resources\CyberFont.ttf" />
+    <Font Include="resources\CyberFont.ttf">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
+    </Font>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
