@@ -1,10 +1,13 @@
 #include "MenuController.hpp"
 #include "GameManager.hpp"
 #include <iostream>
+
 void MenuController::handleInput(GameModel& model){
+	// Cast the GameModel reference to a MenuModel pointer. If the cast fails (i.e., the model is not a MenuModel), return early.
 	MenuModel* menuModel = dynamic_cast<MenuModel*>(&model);
 	if (!menuModel) return;	
 
+	// Handle mouse input for button clicks based on the current screen in the game manager.
 	switch (gameManager->getCurrentScreen()) {
 	case GameScreen::MAIN_MENU:
 		for (int i = 0; i < 2; i++) {
