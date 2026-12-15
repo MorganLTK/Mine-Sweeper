@@ -9,7 +9,7 @@ by Jeffery Myers is marked with CC0 1.0. To view a copy of this license, visit h
 
 #include "raylib.h"
 #include "BoardModel.hpp"
-#include "DefaultView.hpp"
+#include "BoardView.hpp"
 #include "BoardController.hpp"
 #include "resource_dir.h"	// utility header for SearchAndSetResourceDir
 #include "Interfaces.hpp"
@@ -21,21 +21,20 @@ int run() {
 	
 	
     
-    InitWindow(DefaultView::windowW(), DefaultView::windowH(), "Mine Sweeper");
+    InitWindow(BoardView::windowW(), BoardView::windowH(), "Mine Sweeper");
     InitAudioDevice();
     GameManager gameManager;
     gameManager.initialize();
 
-    RenderTexture2D target = LoadRenderTexture(DefaultView::windowW(), DefaultView::windowH());
+    RenderTexture2D target = LoadRenderTexture(BoardView::windowW(), BoardView::windowH());
     Shader crtShader = LoadShader(0, "resources/crt.fs");
     
     
    
     SetTargetFPS(60);
 
-    {   // Open a scope to control the lifetime of our DefaultView. 
-        // The View's textures must live entirely within the Window's lifetime.
-        DefaultView view;
+    {   
+        BoardView view;
 
         while (!WindowShouldClose() && !gameManager.getShouldExit()) {
 
@@ -49,7 +48,7 @@ int run() {
             BeginDrawing();
 
             BeginShaderMode(crtShader);
-            DrawTextureRec(target.texture, { 0,0, (float)DefaultView::windowW(),(float)-DefaultView::windowH() }, { 0,0 }, WHITE);
+            DrawTextureRec(target.texture, { 0,0, (float)BoardView::windowW(),(float)-BoardView::windowH() }, { 0,0 }, WHITE);
 
             EndShaderMode();
             

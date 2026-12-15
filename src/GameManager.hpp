@@ -1,7 +1,7 @@
 #pragma once
 #include "raylib.h"
 #include "BoardModel.hpp"
-#include "DefaultView.hpp"
+#include "BoardView.hpp"
 #include "BoardController.hpp"
 #include "MenuModel.hpp"
 #include "MenuView.hpp"
@@ -40,7 +40,7 @@ private:
     BoardModel boardModel;
     MenuModel menuModel;
     BoardController boardController;
-    DefaultView boardView;
+    BoardView boardView;
     MenuView menuView;
  
 };

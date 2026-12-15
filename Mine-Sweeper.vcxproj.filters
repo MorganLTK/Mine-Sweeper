@@ -27,7 +27,7 @@
     <ClInclude Include="src\BoardLayout.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\DefaultView.hpp">
+    <ClInclude Include="src\BoardView.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\Interfaces.hpp">
