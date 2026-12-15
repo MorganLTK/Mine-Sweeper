@@ -19,8 +19,6 @@ by Jeffery Myers is marked with CC0 1.0. To view a copy of this license, visit h
 
 int run() {
 	
-	
-    
     InitWindow(BoardView::windowW(), BoardView::windowH(), "Mine Sweeper");
     InitAudioDevice();
     GameManager gameManager;

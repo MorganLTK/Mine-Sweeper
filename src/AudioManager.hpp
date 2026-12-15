@@ -18,6 +18,7 @@ public:
     void playWin() { PlaySound(win); }
 
 private:
+	//Individual sound effects and music stream for the game
     Sound reveal{};
     Sound flag{};
     Sound explosion{};

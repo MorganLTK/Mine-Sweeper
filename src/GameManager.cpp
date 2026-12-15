@@ -100,6 +100,7 @@ void GameManager::draw() {
 	}
 }
 
+// Initializes the game manager, including loading audio and fonts, setting up button actions, and starting a new game.
 void GameManager::initialize() {
 	audio.load();
 	menuView.loadCustomFont();
