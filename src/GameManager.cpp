@@ -89,7 +89,12 @@ void GameManager::draw() {
 		break;
 	case GameScreen::GAME_OVER:
 		boardView.draw(boardModel);
-		menuView.drawGameLostMenu(menuModel);
+
+		if (boardModel.gameState == BoardModel::GameState::WON)
+			menuView.drawGameWonMenu(menuModel);
+		else
+			menuView.drawGameLostMenu(menuModel);
+
 		boardView.drawGameOverStats(boardModel);
 		break;
 	}

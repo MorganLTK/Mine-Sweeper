@@ -1,6 +1,6 @@
 #include "AudioManager.hpp"
 
-
+// Loads audio resources for the game and starts playing the background ambience, setting the volume for music.
 void AudioManager::load() {
     reveal = LoadSound("resources/reveal.wav");
     flag = LoadSound("resources/flag.wav");
@@ -12,6 +12,7 @@ void AudioManager::load() {
     PlayMusicStream(music);
 }
 
+//Unloading each audio resource.
 void AudioManager::unload() {
     UnloadSound(reveal);
     UnloadSound(flag);
@@ -20,6 +21,7 @@ void AudioManager::unload() {
     UnloadMusicStream(music);
 }
 
+//Update the music stream for continuous playback.
 void AudioManager::update() {
     UpdateMusicStream(music);
 }
