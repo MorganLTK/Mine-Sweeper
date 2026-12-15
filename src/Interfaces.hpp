@@ -1,5 +1,6 @@
 #pragma once
 
+// Interface classes for the Model-View-Controller (MVC) architecture used in the game.
 class GameModel {
 public:
     virtual ~GameModel() = default;

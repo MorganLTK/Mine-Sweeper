@@ -3,6 +3,7 @@
 
 class GameManager;
 
+// Controller class for handling input in the menu screens of the game.
 class MenuController : public Controller {
 public:
 	MenuController(GameManager* gameManager) : gameManager{ gameManager } {};
