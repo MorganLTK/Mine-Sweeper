@@ -14,8 +14,8 @@ public:
 
     void drawPauseMenu(MenuModel model) ;
 
-    void drawGameOverMenu(MenuModel model);
-
+    void drawGameLostMenu(MenuModel model);
+    void drawGameWonMenu(MenuModel model);
 	Font getCustomFont() { return customFont; }
 
     //Window width in pixels, available before view construction.

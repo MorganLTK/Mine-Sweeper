@@ -53,11 +53,11 @@ void MenuView::drawPauseMenu(MenuModel model){
 	}
 }
 
-void MenuView::drawGameOverMenu(MenuModel model){
+void MenuView::drawGameLostMenu(MenuModel model){
 	//background
 	ClearBackground(BLACK);
 	//title
-	const char* text = "GameOver";
+	const char* text = "Game Lost";
 	Vector2 textPos = { (BoardLayout::WINDOW_WIDTH - MeasureTextEx(customFont,text, 128, 1).x) / 2, 50 };
 	DrawTextEx(customFont, text, textPos, 128, 1, titleColour);
 	
@@ -65,6 +65,24 @@ void MenuView::drawGameOverMenu(MenuModel model){
 	Rectangle statsBox = { 750, 230, 420, 370 };
 	DrawRectangleRec(statsBox, Fade(BLACK, 0.7f));
 
+	//buttons
+	for (int i = 0; i < 2; i++) {
+		model.getGameOverButtons()[i].draw(customFont, false, false);
+	}
+
+}
+
+void MenuView::drawGameWonMenu(MenuModel model) {
+	//background
+	ClearBackground(BLACK);
+	//title
+	const char* text = "Game Won";
+	Vector2 textPos = { (BoardLayout::WINDOW_WIDTH - MeasureTextEx(customFont,text, 128, 1).x) / 2, 50 };
+	DrawTextEx(customFont, text, textPos, 128, 1, titleColour);
+
+	//background box 
+	Rectangle statsBox = { 750, 230, 420, 370 };
+	DrawRectangleRec(statsBox, Fade(BLACK, 0.7f));
 	//buttons
 	for (int i = 0; i < 2; i++) {
 		model.getGameOverButtons()[i].draw(customFont, false, false);

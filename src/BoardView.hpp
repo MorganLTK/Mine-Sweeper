@@ -10,6 +10,8 @@ public:
     //Render current model
     void draw(GameModel& model) override;
 
+	void drawGameOverStats(BoardModel& model);
+
     //Window width in pixels, available before view construction.
     static int windowW();
 

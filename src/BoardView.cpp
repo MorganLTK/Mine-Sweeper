@@ -82,6 +82,13 @@ void BoardView::draw(GameModel& model) {
 	DrawTextEx(customFont, TextFormat("Time: %i", (int)boardModel->elapsedTime), { 40, 100 }, 40, 1, numberColor);
 }
 
+void BoardView::drawGameOverStats(BoardModel& model)
+{
+	DrawTextEx(customFont, TextFormat("Time: %i s", (int)model.elapsedTime), { 800, 250 }, 40, 1, WHITE);
+	DrawTextEx(customFont, TextFormat("Left clicks: %i", model.leftClicks), { 800, 310 }, 40, 1, WHITE);
+	DrawTextEx(customFont, TextFormat("Right clicks: %i", model.rightClicks), { 800, 370 }, 40, 1, WHITE);
+}
+
 // Returns the width of the window, which is defined by the BoardLayout class.
 int BoardView::windowW() { return BoardLayout::WINDOW_WIDTH; }
 
