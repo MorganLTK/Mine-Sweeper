@@ -1,59 +1,48 @@
-/*
-Raylib example file.
-This is an example main file for a simple raylib project.
-Use this as a starting point or replace it with your code.
-
-by Jeffery Myers is marked with CC0 1.0. To view a copy of this license, visit https://creativecommons.org/publicdomain/zero/1.0/
-
-*/
-
 #include "raylib.h"
-#include "BoardModel.hpp"
 #include "BoardView.hpp"
-#include "BoardController.hpp"
 #include "resource_dir.h"	// utility header for SearchAndSetResourceDir
-#include "Interfaces.hpp"
 #include "GameManager.hpp"
-#include "BoardLayout.hpp"
+
 
 
 int run() {
 	
-    InitWindow(BoardView::windowW(), BoardView::windowH(), "Mine Sweeper");
+	//Initializing the window and audio device
+    InitWindow(BoardView::windowW(), BoardView::windowH(), "MineSweeper");
     InitAudioDevice();
+    
+	//Creating GameManager instance and initializing it.
     GameManager gameManager;
     gameManager.initialize();
 
+	// Loading the CRT shader and setting up the render texture for drawing the game.
     RenderTexture2D target = LoadRenderTexture(BoardView::windowW(), BoardView::windowH());
     Shader crtShader = LoadShader(0, "resources/crt.fs");
     
     
    
     SetTargetFPS(60);
-
     {   
-        BoardView view;
-
+		// Main game loop. Checking if window should close and if the game manager indicates that the game should exit.
         while (!WindowShouldClose() && !gameManager.getShouldExit()) {
 
-
+			//updating the GameManager
             gameManager.update();
 
-                BeginTextureMode(target);
-                    gameManager.draw();
-                    EndTextureMode();
+			// Drawing the game to the render texture and then applying the shader effect before displaying it on the screen.
+            BeginTextureMode(target);
+            gameManager.draw();
+            EndTextureMode();
 
+			//Applying shader effect to the render texture and drawing it to the screen.
             BeginDrawing();
-
             BeginShaderMode(crtShader);
             DrawTextureRec(target.texture, { 0,0, (float)BoardView::windowW(),(float)-BoardView::windowH() }, { 0,0 }, WHITE);
-
             EndShaderMode();
-            
             EndDrawing();
         }
-    } // Destroy the view (and unload its textures) before closing the window.
-    // Clean and ready to close.
+    }  
+	//Calling all shutdown and cleanup functions before exiting the program.
     gameManager.shutdown();
     CloseAudioDevice();
     CloseWindow();
